@@ -852,6 +852,125 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
 .lab-teaser::before{background:radial-gradient(34% 34% at 80% 24%,color-mix(in srgb,var(--accent2) 30%,transparent),transparent 72%),radial-gradient(30% 30% at 16% 82%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 72%)}
 @keyframes blobs{from{transform:translate(-5%,-3%) rotate(0deg)}to{transform:translate(5%,4%) rotate(16deg)}}
 .grain{position:fixed;inset:0;z-index:40;pointer-events:none;background:url(media/grain.webp);opacity:.085}
+/* R19-1 barra fija móvil */
+.mbar{display:none}
+@media (max-width:759px){
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:70;padding:6px;border-radius:20px;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 14px 40px -14px rgba(0,0,0,.7);transition:transform .3s ease,opacity .3s}
+ .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:50px;border-radius:15px;text-decoration:none;line-height:1.15;padding:.35rem .5rem}
+ .mbar b{font-family:var(--head);font-weight:800;font-size:.95rem}
+ .mbar small{font-size:.68rem;opacity:.8;margin-top:2px}
+ .mb-p{background:var(--surface2);color:var(--fg)}
+ .mb-p.hot,.mb-t[aria-disabled="false"]{background:var(--accent);color:#0a0a0a}
+ .mb-t[aria-disabled="true"]{background:transparent;color:var(--muted);border:1px dashed var(--line);cursor:not-allowed}
+ .mbar.off,body.lock .mbar{transform:translateY(140%);opacity:0;pointer-events:none}
+ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 78px)}
+ .cookies{bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}
+ .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 86px)}
+ .lab-list-d{display:none}
+}
+/* R19-2 asistente del concurso */
+.wz-bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.wz-bar span{display:block;height:100%;width:33%;background:var(--accent);transition:width .35s ease}
+.wz-steps{list-style:none;margin:0;padding:0;display:flex;gap:.4rem;font-size:.78rem;color:var(--muted)}
+.wz-steps li{flex:1;text-align:center;padding:.35rem 0;border-radius:999px}
+.wz-steps li.on{color:var(--fg);font-weight:700;background:var(--surface2)}
+.wz-steps li.ok{color:var(--accent)}
+.wz-steps li.ok::before{content:"✓ "}
+.wz{display:grid;gap:1rem}.wz[hidden]{display:none!important}
+.wz-nav,.form-foot{display:flex;gap:.6rem;justify-content:space-between;flex-wrap:wrap}
+.wz-nav .btn-primary,.form-foot .btn-primary{margin-left:auto}
+.wz-saved{font-size:.78rem;color:var(--muted);margin:0}
+.wz-sum{border:1px solid var(--line);border-radius:18px;padding:1rem}
+.wz-sum h4{font-size:1rem;margin-bottom:.6rem}
+.wz-sum dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem .9rem;margin:0;font-size:.88rem}
+.wz-sum dt{color:var(--muted)}.wz-sum dd{margin:0;overflow-wrap:anywhere}
+/* R19-3 contador de Instagram */
+.igrow{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .9rem;margin-top:.9rem;padding:.85rem 1rem;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none;position:relative;z-index:1}
+.igrow .igtx{display:flex;align-items:baseline;gap:.45rem;flex-wrap:wrap}
+.igrow b{font-family:var(--head);font-weight:800;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.igrow .igcta{margin-left:auto;font-size:.8rem;opacity:.85}
+.igdot{width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:igp 2s infinite}
+@keyframes igp{70%{box-shadow:0 0 0 9px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+/* R19-5 portada: Entradas siempre en naranja */
+.act.solid{background:var(--accent)!important;border-color:var(--accent);color:#0a0a0a}
+.act.solid small{color:rgba(10,10,10,.75)}
+.act.solid .ic{background:rgba(0,0,0,.14);color:#0a0a0a}
+.act.solid::before{background:#fff}
+/* R19-8 portada más corta y animada, menú con Entradas/Participa, CTA doble en la edición */
+.hw-in span,.hw-in em{display:inline-block;opacity:0;transform:translateY(.45em) rotate(2deg);animation:hwIn .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.15s + var(--d)*.09s)}
+@keyframes hwIn{to{opacity:1;transform:none}}
+.hw-in em{background:linear-gradient(90deg,var(--accent),#ffb07a,var(--accent));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hwIn .7s cubic-bezier(.2,.8,.2,1) forwards,hwSh 4s linear 1.2s infinite;animation-delay:calc(.15s + var(--d)*.09s),1.2s}
+@keyframes hwSh{to{background-position:-200% 0}}
+.hero2 .hero-title em{text-shadow:none}
+.dr-big.hot{background:color-mix(in srgb,var(--accent) 10%,transparent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)!important}
+.dr-mid{display:flex;flex-direction:column;margin:.2rem 0 .1rem}
+.dr-md{display:flex;justify-content:space-between;align-items:center;padding:.55rem .3rem!important;border-bottom:1px solid var(--line)!important;font-family:var(--display)!important;text-transform:uppercase!important;font-size:clamp(1.35rem,6vw,1.8rem)!important;color:var(--fg);transition:color .2s,padding .25s}
+.dr-md .dr-ar{width:20px;height:20px;color:var(--muted)}
+.dr-md:hover,.dr-md:active,.dr-md[aria-current="page"]{color:var(--accent);padding-left:.7rem!important}
+.dr-md:hover .dr-ar,.dr-md:active .dr-ar{color:var(--accent);transform:translateX(4px)}
+.drawer:not([hidden]) .dr-md{animation:drIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,9)*55ms)}
+.ev-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem;margin:.2rem 0 .4rem}
+.ev-cta{display:flex;flex-direction:column;gap:.35rem;padding:.9rem 1rem;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--fg) 4%,transparent);color:var(--fg);text-decoration:none;transition:transform .15s,border-color .2s,background .2s}
+.ev-cta{min-width:0}.ev-cta b{font-family:var(--display);text-transform:uppercase;font-size:clamp(.95rem,4.4vw,1.25rem);line-height:1;overflow-wrap:anywhere}
+.ev-cta small{color:var(--muted);font-size:.8rem}
+.ev-cta .lamp{font-size:.6rem}
+.ev-cta.on{background:var(--accent);border-color:var(--accent);color:#0a0a0a}
+.ev-cta.on small,.ev-cta.on .lamp em{color:rgba(10,10,10,.75)}
+.ev-cta:hover{border-color:var(--accent)}.ev-cta:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.hw-in span,.hw-in em{animation:none;opacity:1;transform:none}}
+/* R19-7 menú móvil jerárquico e interactivo */
+.dr-nav{display:flex;flex-direction:column;gap:.55rem}
+.drawer .dr-nav a{border-bottom:0;padding:0;text-transform:none;font-family:inherit;font-size:inherit;line-height:1.2}
+.dr-big{position:relative;display:flex;align-items:center;gap:.9rem;padding:1rem 1rem!important;border:1px solid var(--line)!important;border-radius:18px;overflow:hidden;color:var(--fg);isolation:isolate;transition:transform .2s,border-color .25s}
+.dr-big::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,var(--accent),#ff8a3d 60%,var(--accent2));transform:translateX(-101%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.dr-big::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;z-index:-1;background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);animation:drShine 5s ease-in-out infinite;animation-delay:calc(var(--i)*.6s)}
+@keyframes drShine{0%,60%{left:-60%}100%{left:130%}}
+.dr-big .dr-t{display:flex;flex-direction:column;flex:1;min-width:0}
+.dr-big b{font-family:var(--display);text-transform:uppercase;font-size:clamp(1.9rem,9vw,2.6rem);line-height:1;letter-spacing:-.01em;background:linear-gradient(90deg,var(--fg),var(--fg) 45%,var(--accent) 50%,var(--fg) 55%,var(--fg));background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:drTxt 6s ease-in-out infinite;animation-delay:calc(var(--i)*.6s)}
+@keyframes drTxt{0%,55%{background-position:100% 0}100%{background-position:0 0}}
+.dr-big small{color:var(--muted);font-size:.82rem;margin-top:.3rem;display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.dr-big .lamp{font-size:.64rem}
+.dr-n{font-family:var(--mono,monospace);font-size:.72rem;color:var(--accent);align-self:flex-start;margin-top:.2rem}
+.dr-ar{width:26px;height:26px;flex:none;color:var(--accent);transition:transform .25s}
+.dr-big:hover,.dr-big:focus-visible,.dr-big:active{border-color:transparent!important}
+.dr-big:hover::before,.dr-big:focus-visible::before,.dr-big:active::before{transform:none}
+.dr-big:hover b,.dr-big:focus-visible b,.dr-big:active b{background:none;color:#0a0a0a;-webkit-background-clip:initial;background-clip:initial;animation:none}
+.dr-big:hover small,.dr-big:hover .dr-n,.dr-big:hover .dr-ar,.dr-big:active small,.dr-big:active .dr-n,.dr-big:active .dr-ar{color:#0a0a0a}
+.dr-big:hover .dr-ar,.dr-big:active .dr-ar{transform:translateX(4px) rotate(-45deg)}
+.dr-big:active{transform:scale(.98)}
+.dr-big[aria-current="page"]{border-color:var(--accent)!important}
+.dr-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:.35rem}
+.dr-sm{display:flex;justify-content:space-between;align-items:center;padding:.85rem 1rem!important;border-radius:14px;background:color-mix(in srgb,var(--fg) 5%,transparent);color:var(--muted);font-weight:600;font-size:1rem!important;transition:background .2s,color .2s,transform .15s}
+.dr-sm svg{width:16px;height:16px;opacity:.6;transition:transform .2s,opacity .2s}
+.dr-sm:hover,.dr-sm:active,.dr-sm[aria-current="page"]{color:var(--fg);background:color-mix(in srgb,var(--fg) 11%,transparent)}
+.dr-sm:hover svg,.dr-sm:active svg{transform:translate(2px,-2px);opacity:1}
+.dr-sm:active{transform:scale(.97)}
+.dr-sm[aria-current="page"]{box-shadow:inset 0 0 0 1px var(--accent)}
+.drawer:not([hidden]) .dr-big,.drawer:not([hidden]) .dr-sm,.drawer:not([hidden]) .btn-row{animation:drIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,9)*55ms)}
+@keyframes drIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.drawer .btn-row{margin-top:1.4rem}
+@media(prefers-reduced-motion:reduce){.dr-big::after,.dr-big b{animation:none}.drawer:not([hidden]) .dr-big,.drawer:not([hidden]) .dr-sm,.drawer:not([hidden]) .btn-row{animation:none}}
+.drawer-more{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:1rem 0 .6rem;font-size:.95rem}
+.drawer-more a{color:var(--muted);text-decoration:none}
+.nl-chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.nl-legal{display:block;font-size:.75rem;opacity:.8}.nl-legal a{color:inherit}
+.next-up{margin-top:1.1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.25)}
+.next-up h5{font-size:1rem;margin-bottom:.3rem}
+.story-prev img{max-height:56vh;width:auto;margin:0 auto;display:block;border-radius:14px}
+@media (max-width:759px){.mb-t[aria-disabled="true"]{background:var(--surface2);color:var(--fg);border:1px solid var(--line)}}
+/* R19-6 portada: piloto encendido / apagado */
+.lamp{display:inline-flex;align-items:center;gap:.35rem;margin-left:.5rem;vertical-align:middle;font-family:var(--mono);font-size:max(11px,.62rem);letter-spacing:.06em;text-transform:uppercase;font-weight:400;opacity:.9}
+.lamp em{font-style:normal}
+.lamp i{width:9px;height:9px;border-radius:50%;background:#6b6f80;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.lamp.on i{background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6),0 0 10px rgba(61,220,132,.8);animation:igp 2s infinite}
+.act.off{background:color-mix(in srgb,var(--surface) 70%,transparent)!important;border-color:var(--line)!important;color:var(--fg)}
+.act.off .ic{filter:grayscale(1);opacity:.55;background:rgba(255,255,255,.06)!important;color:var(--muted)!important}
+.act.off b>span:first-child{opacity:.75}
+.act.off small{color:var(--muted)!important}
+.act.solid.off::before{background:var(--accent)}
+.act.solid.off:hover,.act.solid.off:focus-visible{color:#0a0a0a}
+/* R19-4 ficha: sesión */
+.ses-btn{margin:.2rem 0 1rem;align-self:flex-start}
 :root[data-theme="light"] .grain{opacity:.06}
 /* 5 · nombre relleno de foto */
 .wordmark{font-family:var(--display);text-transform:uppercase;font-size:min(12vw,9.2rem);max-width:100%;overflow:hidden;line-height:.86;letter-spacing:.005em;text-align:center;white-space:nowrap;margin:0 0 2.4rem;user-select:none;
@@ -887,7 +1006,7 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
       <a href="#contacto">Contacto</a>
       <a href="#panel" class="panel-link" hidden>Panel</a>
     </div>
-    <a href="#participa" class="btn btn-primary nav-cta" id="navCta">Participa</a>
+    <a href="#entradas" class="btn btn-primary nav-cta" id="navCta" data-go="entradas">Entradas</a>
     <button class="icon-btn lang-btn" id="langBtn" type="button" data-noi18n aria-label="EN · View in English" lang="en">EN</button>
     <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Cambiar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     <button class="icon-btn burger" id="burger" type="button" aria-label="Abrir menú" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -900,19 +1019,21 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
     <img class="light-only" src="brand/logo-light-w.webp" alt="New Wave" style="height:17px;width:auto">
     <button class="icon-btn" id="drawerClose" type="button" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <nav aria-label="Menú móvil">
-    <a href="#inicio">Inicio</a>
-    <a href="#ediciones">Ediciones</a>
-    <a href="#artistas">Artistas</a>
-    <a href="#participa">Participa</a>
-    <a href="#lab">Lab</a>
-    <a href="#nosotros">Nosotros</a>
-    <a href="#dossieres">Dossieres</a>
-    <a href="#contacto">Contacto</a>
-    <a href="#panel" class="panel-link" hidden>Panel</a>
+  <nav aria-label="Menú móvil" class="dr-nav">
+    <a href="#entradas" data-go="entradas" class="dr-big hot" style="--i:1"><span class="dr-n">01</span><span class="dr-t"><b>Entradas</b><small>Próxima edición <span class="lamp" id="drLampT"><i></i><em>Aún no disponible</em></span></small></span><svg class="dr-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#participa" class="dr-big hot" style="--i:2"><span class="dr-n">02</span><span class="dr-t"><b>Participa</b><small>Concurso de DJs <span class="lamp" id="drLamp"><i></i><em>Aún no disponible</em></span></small></span><svg class="dr-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="dr-mid">
+      <a href="#inicio" class="dr-md" style="--i:3">Inicio<svg class="dr-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#ediciones" class="dr-md" style="--i:4">Ediciones<svg class="dr-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#artistas" class="dr-md" style="--i:5">Artistas<svg class="dr-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#nosotros" class="dr-md" style="--i:6">Nosotros<svg class="dr-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#lab" class="dr-md" style="--i:7">Lab<svg class="dr-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#dossieres" class="dr-md" style="--i:8">Dossieres<svg class="dr-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#contacto" class="dr-md" style="--i:9">Contacto<svg class="dr-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#panel" class="dr-md panel-link" hidden>Panel<svg class="dr-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
   </nav>
   <div class="btn-row">
-    <a href="#entradas" class="btn btn-primary" data-go="entradas">Entradas</a>
     <a href="#suscribete" class="btn btn-outline" data-go="suscribete">Suscríbete</a>
     <button class="btn btn-outline" type="button" id="themeBtn2">Cambiar tema</button>
     <button class="btn btn-outline" type="button" id="langBtn2" data-noi18n lang="en">View in English</button>
@@ -939,14 +1060,12 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
         <img class="hero-logo dark-only" src="brand/logo-dark-w.webp" alt="New Wave" width="640" height="81">
         <img class="hero-logo light-only" src="brand/logo-light-w.webp" alt="New Wave" width="640" height="81">
       </div>
-      <p class="eyebrow" style="margin-top:1.1rem">Desde Tenerife · Desde 2025</p>
-      <h1 class="hero-slogan hero-title">Eventos de música electrónica y concurso de <em>DJs emergentes</em></h1>
+      <p class="eyebrow" style="margin-top:1.1rem">Música electrónica · Tenerife</p>
+      <h1 class="hero-slogan hero-title hw-in"><span style="--d:0">Eventos</span> <span style="--d:1">y</span> <span style="--d:2">concurso</span> <span style="--d:3">de</span> <em style="--d:4">DJs emergentes</em></h1>
       <p class="hero-sign">Porque la música no tiene dueños, tiene futuro</p>
-      <p class="hero-context"><strong>House, tech house y minimal house</strong> en clubs de Tenerife, y un concurso que da a DJs de <strong>Canarias</strong> su primer escenario.</p>
       <nav class="acts" aria-label="Lo más buscado">
-        <a class="act a1" href="#participa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M21 12h-3"/></svg></span><span><b>Participa en el concurso<span class="tagline" id="actContest">Cerrado</span></b><small id="actContestSub">Envía tu sesión y pincha en un club</small></span><span class="go">→</span></a>
-        <a class="act a2" href="#entradas" data-go="entradas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M13 6v12" stroke-dasharray="2 2"/></svg></span><span><b>Próxima edición y entradas</b><small id="actNextSub">Edición 09 · Sábado 16 de enero</small></span><span class="go">→</span></a>
-        <a class="act a3" href="#votar" data-go="votar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></span><span><b>Cómo votar en la final</b><small id="actVoteSub">24 horas en Stories de @weare_newwave</small></span><span class="go">→</span></a>
+        <a class="act a1 solid" id="actTix" href="#entradas" data-go="entradas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M13 6v12" stroke-dasharray="2 2"/></svg></span><span><b><span id="actTixT">Entradas</span><span class="lamp" id="actTixL"><i></i><em>Apagado</em></span></b><small id="actNextSub">Edición 09 · próximamente</small></span><span class="go">→</span></a>
+        <a class="act a2" id="actCtx" href="#participa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M21 12h-3"/></svg></span><span><b><span id="actCtxT">Participa en el concurso</span><span class="lamp" id="actContest"><i></i><em>Apagado</em></span></b><small id="actContestSub">Envía tu sesión y pincha en un club</small></span><span class="go">→</span></a>
       </nav>
     </div>
     <div class="collage-wrap"><div class="collage" id="collage" aria-label="Artistas ganadores"></div><button class="cl-pause" type="button" id="clPause" aria-pressed="false" aria-label="Pausar el carrusel">❚❚</button></div>
@@ -962,77 +1081,43 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
     <div class="how">
       <div class="phone rv"><video id="reel" muted loop playsinline preload="none" poster="media/reel-poster.webp" aria-label="Vídeo: cómo funciona New Wave"></video><button class="snd" type="button" id="reelSnd">🔇 Activar sonido</button></div>
       <div>
-        <div class="head" style="margin-bottom:1.2rem"><div><p class="eyebrow">El concurso</p><h2>Así funciona</h2><p>Cuatro pasos entre tu sesión y tu primera noche en un club.</p></div></div>
+        <div class="head" style="margin-bottom:1.2rem"><div><p class="eyebrow">El concurso</p><h2>Así funciona</h2></div></div>
         <div class="steps2">
-          <div class="st2 rv"><span class="n">1</span><div><h4>Envías tu sesión</h4><p>Un enlace de SoundCloud, Mixcloud o YouTube.</p></div></div>
-          <div class="st2 rv"><span class="n">2</span><div><h4>La escuchamos entera</h4><p>Puntuamos por separado la selección musical y la técnica.</p></div></div>
+          <div class="st2 rv"><span class="n">1</span><div><h4>Envías tu sesión</h4><p>Un enlace de unos 30 minutos.</p></div></div>
+          <div class="st2 rv"><span class="n">2</span><div><h4>La escuchamos entera</h4><p>Selección y técnica.</p></div></div>
           <div class="st2 rv"><span class="n">3</span><div><h4>Cuatro finalistas</h4><p>Las cuatro mejores van a votación del público.</p></div></div>
           <div class="st2 rv"><span class="n">4</span><div><h4>Gana el más votado</h4><p>Y pincha en la siguiente edición.</p></div></div>
         </div>
         <div class="vote rv">
           <h3>Cómo votar</h3>
-          <ol><li>Sigue a <b>@weare_newwave</b> en Instagram y activa las notificaciones.</li><li>El día de la final, encuesta en Stories con los cuatro finalistas.</li><li>Tienes 24 horas para votar. Un voto por cuenta.</li></ol>
+          <ol><li>Sigue a <b>@weare_newwave</b> y activa las notificaciones.</li><li>Vota en la encuesta de Stories: 24 horas, un voto por cuenta.</li></ol>
           <a class="btn" href="https://www.instagram.com/weare_newwave/" target="_blank" rel="noopener">Seguir en Instagram ↗</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section tight">
-    <div class="who rv">
-      <div>
-        <p class="eyebrow">Quiénes somos</p>
-        <h2>Una nueva ola de artistas que están por llegar</h2>
-      </div>
-      <div>
-        <p><strong>Promotora de música electrónica</strong> nacida en Tenerife en 2025. Eventos en clubs y un <strong>concurso abierto</strong> para que quien nunca ha pinchado tenga su primera noche ante el público.</p>
-        <p style="margin-top:1rem">El público elige al ganador y le acompañamos después: bolos, contratación y formación en <strong>New Wave Lab</strong>. De 100 a 200 personas por noche.</p>
-        <p class="formula"><small>Cada edición</small>Un DJ residente<em>+</em>el ganador del concurso<em>+</em>un DJ invitado</p>
-      </div>
-    </div>
-  </section>
 
   <section class="section">
     <div class="head">
-      <div><p class="eyebrow">Artistas</p><h2>Ganadores del concurso</h2><p>Toca un artista para ver su ficha, sus votos y cómo contratarle.</p></div>
+      <div><p class="eyebrow">Artistas</p><h2>Ganadores del concurso</h2><a class="link" href="#ediciones">Las 8 ediciones →</a></div>
       <div class="rail-ctrl"><button class="round" type="button" data-rail="homeArtists" data-dir="-1" aria-label="Anterior">←</button><button class="round" type="button" data-rail="homeArtists" data-dir="1" aria-label="Siguiente">→</button></div>
     </div>
     <div class="rail" id="homeArtists"></div>
   </section>
 
-  <section class="section tight">
-    <div class="head">
-      <div><p class="eyebrow">Archivo</p><h2>8 ediciones, 7 ganadores</h2><p>La octava fue una edición especial, sin concurso.</p></div>
-      <div class="rail-ctrl"><button class="round" type="button" data-rail="homeEds" data-dir="-1" aria-label="Anterior">←</button><button class="round" type="button" data-rail="homeEds" data-dir="1" aria-label="Siguiente">→</button></div>
-    </div>
-    <div class="rail" id="homeEds"></div>
-  </section>
 
-  <section class="section">
-    <div class="lab-teaser">
-      <div>
-        <div class="lab-word"><img class="dark-only" src="brand/logo-dark-w.webp" alt="New Wave" width="640" height="81"><img class="light-only" src="brand/logo-light-w.webp" alt="New Wave" width="640" height="81"><span class="lab-pill">LAB</span></div>
-        <span class="soon">Próximamente</span>
-        <h3 style="margin-top:.4rem">Abierto para gente curiosa</h3>
-        <p>Charlas y masterclass sobre lo que pasa detrás de la cabina: producir, mezclar, conseguir bolos. Solo hace falta curiosidad.</p>
-        <div class="btn-row" style="margin-top:1.4rem"><a class="btn btn-primary" href="#lab">Descubrir el Lab</a></div>
-      </div>
-      <div class="lab-list">
-        <div>Charlas abiertas<span>PRÓXIMAMENTE</span></div>
-        <div>Masterclass para todo el mundo<span>PRÓXIMAMENTE</span></div>
-      </div>
-    </div>
-  </section>
 
   <section class="section tight">
     <div class="cifras" id="cifras">
-    <div class="head"><div><p class="eyebrow">En cifras</p><h2>Lo que llevamos</h2></div><a class="link" href="#nosotros">Más datos →</a></div>
+    <div class="head"><div><p class="eyebrow">En cifras</p><h2>Lo que llevamos</h2></div></div>
     <div class="stats">
       <div class="stat" tabindex="0" data-tip="7 con concurso y una edición especial de cumpleaños."><span class="num" data-f="8">8</span><span class="lbl">ediciones desde octubre de 2025</span></div>
       <div class="stat"><span class="num" data-f="7">7</span><span class="lbl">artistas lanzados por el concurso</span></div>
       <div class="stat" tabindex="0" data-tip="Suma de las encuestas de las 7 finales. El récord: 1.860 votos en agosto de 2026."><span class="num" data-f="9.137">9.137</span><span class="lbl">votos del público en 7 finales</span></div>
       <div class="stat" tabindex="0" data-tip="Exportación de Instagram, octubre 2025 a noviembre 2026."><span class="num" data-f="713.714">713.714</span><span class="lbl">visualizaciones en Instagram</span></div>
     </div>
+    <a class="igrow" id="igRow" href="https://www.instagram.com/weare_newwave/" target="_blank" rel="noopener"><span class="igdot" aria-hidden="true"></span><span class="igtx"><b class="num" id="igF" data-f="1.081">1.081</b> <span>personas siguen a @weare_newwave</span></span><span class="igcta">Nuestra comunidad crece · Únete ↗</span></a>
     </div>
   </section>
 
@@ -1117,7 +1202,10 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
         <h3>Envía tu sesión</h3>
         <div class="closed" id="sClosed"><b>Convocatoria cerrada</b><p>Déjanos tu correo y te avisamos el día que abra.</p><div class="btn-row" style="margin:0"><a class="btn btn-primary" href="#suscribete" data-go="suscribete">Avísame cuando abra</a></div></div>
         <fieldset id="sFields">
-        <p class="intro" style="margin-top:0">Te confirmamos la recepción por correo y, si pasas a la final, te escribimos antes de la votación.</p>
+        <div class="wz-bar" aria-hidden="true"><span id="wzFill"></span></div>
+        <ol class="wz-steps" id="wzSteps"><li class="on">Tú</li><li>Tu sesión</li><li>Enviar</li></ol>
+        <p class="wz-saved" id="wzSaved" hidden>Guardamos lo que escribes en este móvil: si sales, lo encuentras aquí al volver.</p>
+        <div class="wz" data-wz="1">
         <div class="row2">
           <div class="field"><label for="s-art">Nombre artístico <span class="req">*</span></label><input id="s-art" name="artista" required autocomplete="nickname"><span class="errm">Escribe tu nombre artístico.</span></div>
           <div class="field"><label for="s-nom">Nombre y apellidos <span class="req">*</span></label><input id="s-nom" name="nombre" required autocomplete="name"><span class="errm">Escribe tu nombre.</span></div>
@@ -1131,6 +1219,9 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
           <div class="field"><label for="s-isla">Isla</label><select id="s-isla" name="isla"></select></div>
           <div class="field" id="s-muni-f"><label for="s-muni">Municipio</label><select id="s-muni" name="municipio"></select></div>
         </div>
+        <div class="wz-nav"><button class="btn btn-primary" type="button" data-wz-next>Siguiente: tu sesión →</button></div>
+        </div>
+        <div class="wz" data-wz="2" hidden>
         <div class="field"><span class="lab">Género de la sesión <span class="req">*</span></span>
           <div class="choices" id="s-gen">
             <label class="choice"><input type="checkbox" name="genero" value="House"><span>House</span></label>
@@ -1139,8 +1230,14 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
           </div><span class="errm">Elige al menos un género.</span></div>
         <div class="field"><label for="s-link">Enlace a la sesión <span class="req">*</span></label><input id="s-link" name="enlace" type="url" required placeholder="https://soundcloud.com/…" autocapitalize="off"><span class="help">SoundCloud, Mixcloud o YouTube. No aceptamos Drive, Dropbox ni WeTransfer.</span><span class="errm" id="s-link-err">Pega un enlace que empiece por https://</span></div>
         <div class="field"><label for="s-exp">Cuéntanos de ti</label><textarea id="s-exp" name="sobre" maxlength="1500" placeholder="Cuánto llevas pinchando, con qué equipo, si has hecho algún bolo…"></textarea></div>
+        <div class="wz-nav"><button class="btn btn-ghost" type="button" data-wz-prev>← Atrás</button><button class="btn btn-primary" type="button" data-wz-next>Siguiente: revisar →</button></div>
+        </div>
+        <div class="wz" data-wz="3" hidden>
+        <div class="wz-sum" id="wzSum"></div>
         <label class="check"><input type="checkbox" id="s-ok"><span>Acepto las bases y que New Wave publique mi nombre artístico, mi Instagram y mi sesión en la web y en redes durante el concurso. <span class="req">*</span></span></label>
-        <div class="form-foot"><button class="btn btn-primary" type="submit">Enviar mi sesión</button><span class="form-note">Una sesión por persona y convocatoria.</span></div>
+        <div class="form-foot"><button class="btn btn-ghost" type="button" data-wz-prev>← Atrás</button><button class="btn btn-primary" type="submit">Enviar mi sesión</button></div>
+        <p class="form-note">Te confirmamos la recepción por correo. Una sesión por persona y convocatoria.</p>
+        </div>
         </fieldset>
       </form>
     </div>
@@ -1306,19 +1403,19 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
 <!-- =================== PRIVACIDAD =================== -->
 <section class="view" id="v-privacidad" aria-label="Privacidad">
   <div class="page-title">
-    <p class="eyebrow">Tus datos</p>
+    <p class="eyebrow">Aviso legal y tus datos</p>
     <h1 class="big">Priva<span>cidad</span></h1>
-    <p class="lead">Qué datos recogemos, para qué y cómo pedir que los borremos.</p>
+    <p class="lead">Quién está detrás de esta web, qué datos recogemos y cómo pedir que los borremos.</p>
   </div>
   <section class="section tight">
     <div class="code">
-      <div class="cd"><b>01</b><h4>Quién los trata</h4><p>Gabriel Hernández Trujillo, organizador de New Wave. Contacto: info.wearenewwave@gmail.com.</p></div>
+      <div class="cd"><b>01</b><h4>Aviso legal</h4><p>Titular de la web y responsable de los datos: Gabriel Hernández Trujillo (New Wave), NIF 42241572W. Calle Cortés 1, 38109 El Rosario, Santa Cruz de Tenerife. Correo: info.wearenewwave@gmail.com.</p></div>
       <div class="cd"><b>02</b><h4>Qué recogemos</h4><p>Solo lo que escribes en los formularios: nombre, correo y, según el caso, teléfono, Instagram, isla o tu sesión.</p></div>
       <div class="cd"><b>03</b><h4>Para qué</h4><p>Con tu consentimiento: gestionar el concurso, la lista del Lab y las acreditaciones, responderte y avisarte de nuevas fechas.</p></div>
       <div class="cd"><b>04</b><h4>Dónde se guardan</h4><p>En una hoja de Google de la cuenta de New Wave. No los vendemos ni los cedemos a nadie.</p></div>
       <div class="cd"><b>05</b><h4>Cuánto tiempo</h4><p>Mientras hagan falta para lo que nos pediste o hasta que nos pidas borrarlos.</p></div>
       <div class="cd"><b>06</b><h4>Tus derechos</h4><p>Puedes ver, corregir o borrar tus datos, o darte de baja, escribiendo a info.wearenewwave@gmail.com. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p></div>
-      <div class="cd"><b>07</b><h4>Cookies</h4><p>Sin cookies de publicidad ni de analítica. Tu navegador solo guarda el tema, el idioma y si ya viste los avisos.</p></div>
+      <div class="cd"><b>07</b><h4>Cookies</h4><p>No usamos cookies. Tu navegador solo guarda lo que tú eliges (tema, idioma, avisos vistos y el borrador del formulario del concurso). Contamos las visitas de forma anónima, sin cookies ni datos personales.</p></div>
     </div>
   </section>
 </section>
@@ -1524,9 +1621,9 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
       <img class="light-only" src="brand/logo-light-w.webp" alt="New Wave" width="640" height="81">
       <p>Porque la música no tiene dueños, tiene futuro.</p>
     </div>
-    <div><h5>Eventos</h5><a href="#ediciones">Ediciones</a><a href="#entradas" data-go="entradas">Entradas</a><a href="#artistas">Artistas</a></div>
-    <div><h5>Participa</h5><a href="#participa">Concurso</a><a href="#lab">New Wave Lab</a><a href="#suscribete" data-go="suscribete">Avísame</a><a href="#bases">Bases del concurso</a></div>
-    <div><h5>New Wave</h5><a href="#nosotros">Nosotros</a><a href="#dossieres">Dossieres</a><a href="#contacto">Contacto</a><a href="#prensa">Prensa</a><a href="#conducta">Código de conducta</a><a href="#privacidad">Privacidad</a><a href="https://www.instagram.com/weare_newwave/" target="_blank" rel="noopener">Instagram ↗</a></div>
+    <div><h5>Eventos</h5><a href="#ediciones">Ediciones</a><a href="/ediciones">Todas las ediciones</a><a href="#entradas" data-go="entradas">Entradas</a><a href="#artistas">Artistas</a></div>
+    <div><h5>Participa</h5><a href="#participa">Concurso</a><a href="/concurso-djs-tenerife">Concurso de DJs en Tenerife</a><a href="#lab">New Wave Lab</a><a href="#suscribete" data-go="suscribete">Avísame</a><a href="#bases">Bases del concurso</a></div>
+    <div><h5>New Wave</h5><a href="#nosotros">Nosotros</a><a href="#dossieres">Dossieres</a><a href="#contacto">Contacto</a><a href="#prensa">Prensa</a><a href="#conducta">Código de conducta</a><a href="#privacidad">Aviso legal y privacidad</a><a href="https://www.instagram.com/weare_newwave/" target="_blank" rel="noopener">Instagram ↗</a></div>
   </div>
   <div class="legal"><span>New Wave · Tenerife · 2025–2027</span><span>Actualizado: diciembre de 2026</span></div>
 </footer>
@@ -1551,6 +1648,7 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
   </div>
   <div class="rd-count" id="rdCount" role="group" aria-label="Páginas"><button id="rdUp" type="button" aria-label="Página anterior"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><b id="rdCnt" aria-live="polite">01 / 10</b><button id="rdDn" type="button" aria-label="Página siguiente"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
 </div>
+<nav class="mbar" id="mbar" aria-label="Accesos rápidos"><a class="mb-t" id="mbTix" href="#entradas" aria-disabled="true" tabindex="-1"><b>Entradas</b><small id="mbTixSub">Aún no a la venta</small></a><a class="mb-p" id="mbPart" href="#participa"><b>Participa</b><small id="mbPartSub">Concurso cerrado</small></a></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <dialog class="welcome" id="welcome" aria-labelledby="wlTitle"><div class="wl">
   <button class="x" type="button" data-wl-close aria-label="Cerrar">✕</button>
@@ -1580,6 +1678,8 @@ var CONFIG = {
   vote: { open: false, ed: 9, until: "", start: "", url: "https://www.instagram.com/stories/weare_newwave/" },
   // Dirección pública de la web (para los QR de las tarjetas de artista).
   siteUrl: "https://newwavetenerife.com/",
+  // Seguidores de Instagram (contador de la portada). La hoja (clave ig.followers) lo actualiza cada día.
+  igFollowers: 1081,
   // Sesiones recibidas en la convocatoria abierta (en la web publicada llegan solas desde la hoja).
   stats: { sesiones: 0, municipios: {}, islas: {} },
   // Próxima edición. Rellena date/venue/hours cuando haya fecha; vacío = "pendiente".
@@ -1590,7 +1690,7 @@ var root=document.documentElement;
 function $(s,c){return (c||document).querySelector(s);}
 function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function fmt(n){return n.toLocaleString('es-ES');}
+function fmt(n){return String(Math.round(+n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
 
 /* ---------- datos ---------- */
 var EDS=[
@@ -1691,6 +1791,7 @@ function partRow(p){var a=p.artist?ARTISTS[p.artist]:null,ini=p.name.split(/\s+/
   if(p.ig)b.push('<a class="btn btn-sm btn-outline" href="'+esc(igUrl(p.ig))+'" target="_blank" rel="noopener">Instagram ↗</a>');
   if(voting(p.ed)&&p.papel!=='participante')b.push('<a class="btn btn-sm btn-primary" href="'+esc(CONFIG.vote.url)+'" target="_blank" rel="noopener">Votar en Stories ↗</a>');
   if(a&&!voting(p.ed))b.push('<button class="btn btn-sm btn-outline" type="button" data-artist="'+p.artist+'">Ficha</button>');
+  if(p.papel==='finalista'&&!p.demo)b.push('<button class="btn btn-sm btn-outline" type="button" data-story="vote" data-name="'+esc(p.name)+'" data-sed="'+p.ed+'">Tarjeta Vótame</button>');
   return '<div class="pt"><div class="pt-h"><span class="av">'+(a?'<img src="'+wp(a.photo)+'" alt="" loading="lazy">':esc(ini))+'</span><div class="pt-n"><b>'+esc(p.name)+'</b><span class="badge'+(p.papel==='ganador'?' hot':p.papel==='finalista'?' fin':' fin')+'">'+(PAPEL[p.papel]||'Participante')+'</span></div><div class="pt-b">'+b.join('')+'</div></div><div class="pt-player" hidden></div></div>';}
 function partsHtml(ed,empty){var l=partsOf(ed);if(!l.length)return empty?'<p class="pts-empty">'+empty+'</p>':'';return '<div class="pts">'+l.map(partRow).join('')+'</div>';}
 document.addEventListener('click',function(ev){var b=ev.target.closest('[data-play]');if(!b)return;ev.preventDefault();
@@ -1776,6 +1877,31 @@ function makeCard(key){var a=ARTISTS[key],e=EDS[a.ed-1],url=siteBase()+'#artista
     var data=c.toDataURL('image/png');
     openModal('<div class="modal-body card-prev"><h3 id="modalTitle">'+(LANG==='en'?'Booking card':'Tarjeta para bolos')+'</h3><p class="desc">'+(LANG==='en'?'For promoters and venues. The QR opens this profile.':'Para mandar a salas y promotores. El QR abre su ficha en la web.')+'</p><img src="'+data+'" alt="Tarjeta de '+esc(a.name)+'"><div class="btn-row"><a class="btn btn-primary" href="'+data+'" download="new-wave-'+key+'.png">'+(LANG==='en'?'Download PNG':'Descargar PNG')+'</a></div><p class="muted" style="font-size:.8rem">'+(LANG==='en'?'On mobile, press and hold the image to save it. On a computer, right-click it and choose Save image.':'En el móvil, mantén pulsada la imagen para guardarla. En el ordenador, clic derecho y «Guardar imagen».')+'</p></div>');});}
 document.addEventListener('click',function(ev){var b=ev.target.closest('[data-card]');if(!b)return;ev.preventDefault();makeCard(b.getAttribute('data-card'));});
+/* R19: imágenes 1080x1920 para Stories, sin foto: "Me he presentado" y "Vótame" (finalistas) */
+function storyImg(kind,name,ed){var en=LANG==='en',edS=String(ed||CONFIG.next.num).padStart(2,'0');
+  var T=kind==='vote'?{k:en?'NEW WAVE FINAL · EDITION '+edS:'FINAL NEW WAVE · EDICIÓN '+edS,l:en?['VOTE','FOR ME']:['VÓTAME','EN LA FINAL'],s:en?'24-hour poll in @weare_newwave Stories':'Encuesta de 24 horas en las Stories de @weare_newwave'}
+    :{k:en?'NEW WAVE DJ CONTEST':'CONCURSO DE DJS NEW WAVE',l:en?['I ENTERED','THE CONTEST']:['ME HE','PRESENTADO'],s:en?'Edition '+edS+' · if I make the final, vote for me':'Edición '+edS+' · si llego a la final, vótame'};
+  return Promise.all([loadImg('brand/logo-dark.png'),loadImg('brand/isotipo-dark.png'),document.fonts?Promise.all([document.fonts.load('800 60px Unbounded'),document.fonts.load('700 30px "Space Mono"'),document.fonts.load('600 40px Archivo')]).catch(function(){}):null]).then(function(r){
+    var W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+    var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0a20b8');g.addColorStop(.6,'#05178E');g.addColorStop(1,'#020414');x.fillStyle=g;x.fillRect(0,0,W,H);
+    var rg=x.createRadialGradient(W*.9,H*.95,0,W*.9,H*.95,W*.9);rg.addColorStop(0,'rgba(255,90,43,.55)');rg.addColorStop(1,'rgba(255,90,43,0)');x.fillStyle=rg;x.fillRect(0,0,W,H);
+    if(r[1]){var ih=H*.62,iw=r[1].width*ih/r[1].height;x.globalAlpha=.1;x.drawImage(r[1],W-iw*.7,H*.08,iw,ih);x.globalAlpha=1;}
+    if(r[0]){var lw=380,lh=r[0].height*lw/r[0].width;x.drawImage(r[0],(W-lw)/2,250,lw,lh);}
+    x.textAlign='center';x.fillStyle='#aab6ff';x.font='700 34px "Space Mono",monospace';x.fillText(T.k,W/2,700);
+    var fs=128;x.font='800 '+fs+'px Unbounded,sans-serif';while(Math.max(x.measureText(T.l[0]).width,x.measureText(T.l[1]).width)>W-120&&fs>60){fs-=4;x.font='800 '+fs+'px Unbounded,sans-serif';}
+    x.fillStyle='#fff';x.fillText(T.l[0],W/2,700+fs+40);x.fillStyle='#ff5a2b';x.fillText(T.l[1],W/2,700+fs*2+60);
+    var ny=700+fs*2+60+190,nf=96;x.font='800 '+nf+'px Unbounded,sans-serif';while(x.measureText(name).width>W-140&&nf>40){nf-=4;x.font='800 '+nf+'px Unbounded,sans-serif';}
+    var nw=x.measureText(name).width+90;x.fillStyle='#fff';x.beginPath();if(x.roundRect)x.roundRect((W-nw)/2,ny-nf-24,nw,nf+64,40);else x.rect((W-nw)/2,ny-nf-24,nw,nf+64);x.fill();
+    x.fillStyle='#05178E';x.fillText(name,W/2,ny+8);
+    x.fillStyle='rgba(255,255,255,.9)';var sf=40;x.font='600 40px Archivo,sans-serif';while(x.measureText(T.s).width>W-140&&sf>26){sf-=2;x.font='600 '+sf+'px Archivo,sans-serif';}x.fillText(T.s,W/2,ny+160);
+    x.fillStyle='#fff';x.font='700 38px "Space Mono",monospace';x.fillText('newwavetenerife.com',W/2,H-200);
+    return c;});}
+function shareStory(kind,name,ed){toast(LANG==='en'?'Creating image…':'Creando la imagen…');
+  storyImg(kind,name,ed).then(function(c){var data=c.toDataURL('image/png'),fn='new-wave-'+(kind==='vote'?'votame':'me-he-presentado')+'.png';
+    c.toBlob(function(bl){var file=bl&&window.File?new File([bl],fn,{type:'image/png'}):null,canShare=file&&navigator.canShare&&navigator.canShare({files:[file]});
+      openModal('<div class="modal-body card-prev story-prev"><h3 id="modalTitle">'+(LANG==='en'?'Your image for Stories':'Tu imagen para Stories')+'</h3><img src="'+data+'" alt=""><div class="btn-row">'+(canShare?'<button class="btn btn-primary" type="button" id="stShare">'+(LANG==='en'?'Share':'Compartir')+'</button>':'')+'<a class="btn '+(canShare?'btn-outline':'btn-primary')+'" href="'+data+'" download="'+fn+'">'+(LANG==='en'?'Download':'Descargar')+'</a></div><p class="muted" style="font-size:.8rem">'+(LANG==='en'?'Upload it to your Stories and tag @weare_newwave.':'Súbela a tus Stories y etiqueta a @weare_newwave.')+'</p></div>');
+      var sb=$('#stShare');if(sb)sb.addEventListener('click',function(){navigator.share({files:[file]}).catch(function(){});});},'image/png');});}
+document.addEventListener('click',function(ev){var b=ev.target.closest('[data-story]');if(!b)return;ev.preventDefault();shareStory(b.getAttribute('data-story')==='vote'?'vote':'sesion',b.getAttribute('data-name')||'',b.getAttribute('data-sed'));});
 
 /* ---------- v7: añadir al calendario ---------- */
 function calInfo(N){if(!/^\d{4}-\d{2}-\d{2}$/.test(N.date||''))return null;
@@ -1796,23 +1922,24 @@ function nextHtml(){
   var tix;
   if(CONFIG.ticketsIframe) tix='<div class="tix-slot"><span class="k">Entradas</span><iframe src="'+esc(CONFIG.ticketsIframe)+'" title="Entradas New Wave" loading="lazy"></iframe></div>';
   else if(CONFIG.ticketsUrl) tix='<div class="tix-slot"><span class="k">Entradas</span><p>Entradas a la venta.</p><div class="btn-row"><a class="btn btn-primary" href="'+esc(CONFIG.ticketsUrl)+'" target="_blank" rel="noopener">Comprar entradas ↗</a></div></div>';
-  else tix='<div class="tix-slot"><span class="k">Entradas</span><p>Te avisamos en cuanto salgan.</p><div class="btn-row"><a class="btn btn-primary" href="#suscribete" data-go="suscribete">Avísame</a></div></div>';
+  else tix='';
+  var onSale=!!(has&&(CONFIG.ticketsIframe||CONFIG.ticketsUrl)),open=!!CONFIG.contestOpen,ic=function(on,t){return '<span class="lamp'+(on?' on':'')+'"><i></i><em>'+t+'</em></span>';};
+  var duo='<div class="ev-duo"><a class="ev-cta'+(onSale?' on':'')+'" href="'+(onSale?(CONFIG.ticketsIframe?'#ev-tix':esc(CONFIG.ticketsUrl)):'#suscribete')+'"'+(onSale&&!CONFIG.ticketsIframe?' target="_blank" rel="noopener"':onSale?'':' data-go="suscribete"')+'><b>Entradas</b>'+ic(onSale,onSale?'A la venta':'Aún no disponible')+'<small>'+(onSale?'Compra la tuya':'Avísame cuando salgan')+' →</small></a><a class="ev-cta'+(open?' on':'')+'" href="#participa"><b>Participa</b>'+ic(open,open?'Abierto':'Aún no disponible')+'<small>'+(open?'Envía tu sesión':'Cómo funciona el concurso')+' →</small></a></div>';
   return (N.poster?'<div class="poster-ph has-img"><img src="'+esc(wp(N.poster))+'" alt="Cartel New Wave edición '+String(N.num).padStart(2,'0')+'" width="800" height="1000" loading="lazy"></div>':'<div class="poster-ph"><img class="i" src="brand/isotipo-dark-w.webp" alt=""><span>New Wave</span></div>')+
-   '<div class="event-info">'+(has?'<span class="status"><i></i>Fecha anunciada</span>':'')+
+   '<div class="event-info">'+(has?'<span class="status"><i></i>Fecha anunciada</span>':'')+duo+
    '<div class="date-row"><div class="datebox"><b>'+String(N.num).padStart(2,'0')+'</b><span>Edición</span></div><div><h3>'+esc(N.dateLabel)+'</h3><div class="meta-list"><span>'+(N.venue?'<b>'+esc(N.venue)+'</b> · ':'')+esc(N.city)+'</span>'+(N.hours?'<span>'+esc(N.hours)+'</span>':'')+'</div></div></div>'+
    '<div class="line-list"><div><span>Residente</span><b>'+(N.resident?esc(N.resident):'Por anunciar')+'</b></div><div><span>Ganador del concurso</span><b>'+(voting(N.num)?'Se decide en la votación':CONFIG.contestOpen?'Convocatoria abierta':'Lo elige el público')+'</b></div>'+(N.guest?'<div><span>DJ invitado</span><b>'+esc(N.guest)+'</b></div>':'')+'</div>'+
-   cdHtml(eventStart(N),'Faltan')+calHtml(N)+tix+
-   (partsOf(N.num).length?'<div class="parts-h"><h5>'+(voting(N.num)?'Finalistas · votación abierta':'Participantes')+'</h5></div>'+partsHtml(N.num):'')+
-   '<a class="link" style="white-space:normal" href="#participa">¿Quieres pinchar esa noche? Participa en el concurso →</a></div>';
+   cdHtml(eventStart(N),'Faltan')+calHtml(N)+(tix?tix.replace('class="tix-slot"','class="tix-slot" id="ev-tix"'):'')+
+   (partsOf(N.num).length?'<div class="parts-h"><h5>'+(voting(N.num)?'Finalistas · votación abierta':'Participantes')+'</h5></div>'+partsHtml(N.num):'')+'</div>';
 }
 $$('[data-next]').forEach(function(el){el.innerHTML=nextHtml();});
 
 /* ---------- newsletter ---------- */
-$('[data-newsletter]').innerHTML='<div><h2>Entérate de las próximas ediciones</h2><p>Fechas, carteles, concurso y Lab. Solo escribimos cuando hay algo que contar.</p></div>'+
- '<form class="nl-form" id="fSub" novalidate><div class="row"><input id="n-nom" name="nombre" placeholder="Tu nombre" autocomplete="given-name" aria-label="Tu nombre"></div>'+
+$('[data-newsletter]').innerHTML='<div><h2>Entérate antes que nadie</h2><p>Te avisamos cuando salgan las entradas o abra el concurso.</p></div>'+
+ '<form class="nl-form" id="fSub" novalidate><div class="nl-chips" role="group" aria-label="Qué avisos quieres"><label class="choice"><input type="checkbox" name="nl-int" value="Entradas" checked><span>Entradas</span></label><label class="choice"><input type="checkbox" name="nl-int" value="Concurso" checked><span>Concurso</span></label></div>'+
  '<div class="row"><input id="n-mail" type="email" name="email" placeholder="Tu correo" autocomplete="email" inputmode="email" aria-label="Tu correo"><button class="btn btn-primary" type="submit">Avísame</button></div>'+
- '<label class="check"><input type="checkbox" id="n-ok"><span>Acepto recibir correos de New Wave. Me puedo dar de baja cuando quiera.</span></label>'+
- '<small id="n-err" hidden>Escribe un correo válido y marca la casilla.</small></form>';
+ '<small class="nl-legal">Al pulsar Avísame aceptas recibir estos correos. Te das de baja cuando quieras. <a href="#privacidad">Privacidad</a></small>'+
+ '<small id="n-err" hidden>Escribe un correo válido.</small></form>';
 
 /* ---------- tarjetas ---------- */
 function artistCard(key){var a=ARTISTS[key],e=EDS[a.ed-1];
@@ -1822,7 +1949,7 @@ function edCard(e,small){var a=e.w?ARTISTS[e.w]:null;
 var keys=Object.keys(ARTISTS);
 $('#homeArtists').innerHTML=keys.map(artistCard).join('');
 $('#artistsGrid').innerHTML=keys.map(artistCard).join('');
-$('#homeEds').innerHTML=EDS.slice().reverse().map(function(e){return edCard(e,true);}).join('');
+if($('#homeEds'))$('#homeEds').innerHTML=EDS.slice().reverse().map(function(e){return edCard(e,true);}).join('');
 $('#prPosters').innerHTML=EDS.map(function(e){return '<a class="dl" href="'+e.img+'-o.jpg" download="new-wave-edicion-'+String(e.n).padStart(2,'0')+'.jpg"><span class="pv ph"><img src="'+e.img+'-s.webp" alt="Cartel New Wave '+e.date+'" loading="lazy"></span><span class="m"><b>'+esc(e.title)+'</b><small>'+e.date+' · JPG</small></span></a>';}).join('');
 $('#prWinners').innerHTML=Object.keys(ARTISTS).map(function(k){var a=ARTISTS[k];return '<a class="dl" href="'+a.photo+'" download="new-wave-'+k+'.jpg"><span class="pv ph"><img src="'+wp(a.photo)+'" alt="'+esc(a.name)+'" loading="lazy"></span><span class="m"><b>'+esc(a.name)+'</b><small>'+a.ord+' ganador · JPG</small></span></a>';}).join('');
 /* Fotos de ambiente para prensa: press/nw-ed03-0N.jpg (original) y -p.jpg (miniatura 4:5) */
@@ -1841,6 +1968,8 @@ function openModal(html){lastFocus=document.activeElement;modalIn.innerHTML='<bu
 function closeModal(){if(modal.close)modal.close();else modal.removeAttribute('open');}
 modal.addEventListener('close',function(){document.body.classList.remove('lock');if(lastFocus)lastFocus.focus();});
 modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+/* R19: la sesión del ganador es un enlace a donde la tenga subida (cualquier plataforma). Se rellena en la hoja, pestaña participantes: edicion, nombre, papel=ganador, set. */
+function sessionOf(key){var a=ARTISTS[key];if(a.session)return a.session;var p=PARTS.filter(function(x){return x.artist===key||(x.ed===a.ed&&x.papel==='ganador'&&x.name.toLowerCase()===a.name.toLowerCase());}).filter(function(x){return /^https?:\/\//.test(x.set||'');})[0];return p?p.set:'';}
 function artistModal(key){var a=ARTISTS[key],e=EDS[a.ed-1];
   var bio=a.bio||('Ganador del concurso de New Wave en la edición '+e.n+', elegido por el voto del público. Debutó en club con New Wave y sigue activo en la escena canaria.');
   var links=[];
@@ -1848,11 +1977,12 @@ function artistModal(key){var a=ARTISTS[key],e=EDS[a.ed-1];
   if(a.sc)links.push('<a class="btn btn-outline" href="'+esc(a.sc)+'" target="_blank" rel="noopener">SoundCloud ↗</a>');
   if(a.mc)links.push('<a class="btn btn-outline" href="'+esc(a.mc)+'" target="_blank" rel="noopener">Mixcloud ↗</a>');
   if(a.yt)links.push('<a class="btn btn-outline" href="'+esc(a.yt)+'" target="_blank" rel="noopener">YouTube ↗</a>');
+  var ses=sessionOf(key),sesB=ses?'<a class="btn btn-primary ses-btn" href="'+esc(ses)+'" target="_blank" rel="noopener">▶ Escuchar su sesión ganadora ↗</a>':'';
   var hire=a.mail?'<div class="mailrow"><code>'+esc(a.mail)+'</code><button type="button" data-copy="'+esc(a.mail)+'">Copiar</button><a class="btn btn-primary" href="mailto:'+esc(a.mail)+'?subject='+encodeURIComponent('Bolo para '+a.name)+'">Escribir</a></div>'
     :'<p class="missing">La contratación se gestiona a través de New Wave.</p>';
-  openModal('<div class="modal-pic"><img src="'+wp(a.photo)+'" alt="'+esc(a.name)+'"></div><div class="modal-body"><span class="badge">'+a.ord+' GANADOR DEL CONCURSO</span><h3 id="modalTitle">'+esc(a.name)+'</h3>'+(a.avail?'<span class="avail">Disponible para bolos</span>':'')+'<p class="desc">'+esc(bio)+'</p>'+
+  openModal('<div class="modal-pic"><img src="'+wp(a.photo)+'" alt="'+esc(a.name)+'"></div><div class="modal-body"><span class="badge">'+a.ord+' GANADOR DEL CONCURSO</span><h3 id="modalTitle">'+esc(a.name)+'</h3>'+(a.avail?'<span class="avail">Disponible para bolos</span>':'')+'<p class="desc">'+esc(bio)+'</p>'+sesB+
    '<div class="kv"><div><span>Su noche</span><b>Edición '+e.n+' · '+e.date+'</b></div><div><span>Votos en su final</span><b>'+fmt(a.votes)+'</b></div><div><span>Estilo</span><b>'+esc(a.genre||'House')+'</b></div>'+(a.isla?'<div><span>Isla</span><b>'+esc(a.isla)+'</b></div>':'')+'</div>'+
-   '<div class="prof"><div><h5>Escúchale y síguele</h5><div class="links" style="margin-top:.5rem">'+(links.length?links.join(''):'<span class="missing">Redes y música: por añadir.</span>')+'</div></div>'+
+   '<div class="prof">'+(links.length?'<div><h5>Escúchale y síguele</h5><div class="links" style="margin-top:.5rem">'+links.join('')+'</div></div>':'')+
    '<div><h5>Contratación</h5><div style="margin-top:.5rem">'+hire+'</div></div></div>'+
    '<div class="btn-row"><button class="btn btn-primary" type="button" data-hire="'+key+'">Contratar a '+esc(a.name)+'</button><button class="btn btn-outline" type="button" data-card="'+key+'">Tarjeta para bolos</button><button class="btn btn-outline" type="button" data-open-ed="'+e.n+'">Ver su edición</button></div>'+
    '<p class="muted" style="font-size:.78rem">Los votos son el total de la encuesta de su final, entre los cuatro finalistas.</p></div>');}
@@ -1923,7 +2053,7 @@ function done(form,title,msg,mode){
   if(mode==='error'){var b=form.querySelector('button[type=submit]');b.disabled=false;b.textContent='Reintentar';toast('No se ha podido enviar. Prueba otra vez en un momento.');return;}
   var d=document.createElement('div');d.className='done';d.setAttribute('tabindex','-1');
   d.innerHTML='<h4></h4><p></p>'+(mode==='demo'?'<p style="font-size:.78rem;opacity:.85">Vista de prototipo: este envío no se guarda. En la web publicada llegará al correo de New Wave.</p>':'');
-  d.querySelector('h4').textContent=title;d.querySelector('p').textContent=msg;form.replaceWith(d);d.focus();
+  d.querySelector('h4').textContent=title;d.querySelector('p').textContent=msg;form.replaceWith(d);d.focus();return d;
 }
 function bind(id,o){var form=document.getElementById(id);
   form.addEventListener('submit',function(ev){ev.preventDefault();var ok=true;var fs=form.querySelector('fieldset');if(fs&&fs.disabled)return;
@@ -1932,14 +2062,17 @@ function bind(id,o){var form=document.getElementById(id);
     var cb=$(o.consent);if(!bad(cb,!cb.checked))ok=false;
     if(!ok){var f=form.querySelector('.bad input,.bad select,.bad textarea');if(f)f.focus();return;}
     var btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Enviando…';
-    send(o.tipo,o.data(form)).then(function(m){done(form,o.title,o.msg(),m);if(m!=='error')toast(o.toast);});
+    var msg0=o.msg();send(o.tipo,o.data(form)).then(function(m){var d=done(form,o.title,msg0,m);if(m!=='error'){toast(o.toast);if(o.after&&d)o.after(d);}});
   });
   $$('input,select,textarea',form).forEach(function(el){el.addEventListener('input',function(){var f=el.closest('.bad');if(f)f.classList.remove('bad');});el.addEventListener('change',function(){var f=el.closest('.bad');if(f)f.classList.remove('bad');});});
 }
 function v(id){return $(id).value.trim();}
+var LAST_ART='';
 bind('fSesion',{tipo:'concurso',consent:'#s-ok',groups:['#s-gen'],req:[['#s-art'],['#s-nom'],['#s-mail',function(x){return mailRe.test(x);}],['#s-ig'],['#s-link',linkOk]],
-  data:function(f){return {edicion:CONFIG.next.num,artista:v('#s-art'),nombre:v('#s-nom'),email:v('#s-mail'),telefono:v('#s-tel'),instagram:v('#s-ig'),isla:$('#s-isla').value,municipio:$('#s-isla').value==='Tenerife'?$('#s-muni').value:'',genero:vals(f,'genero'),enlace:v('#s-link'),sobre:v('#s-exp')};},
-  title:'Inscripción recibida',msg:function(){return 'Gracias, '+v('#s-art')+'. Escucharemos tu sesión entera. Si pasas a la final, te escribimos antes de la votación.';},toast:'Inscripción enviada'});
+  data:function(f){LAST_ART=v('#s-art');return {edicion:CONFIG.next.num,artista:v('#s-art'),nombre:v('#s-nom'),email:v('#s-mail'),telefono:v('#s-tel'),instagram:v('#s-ig'),isla:$('#s-isla').value,municipio:$('#s-isla').value==='Tenerife'?$('#s-muni').value:'',genero:vals(f,'genero'),enlace:v('#s-link'),sobre:v('#s-exp')};},
+  title:'Inscripción recibida',msg:function(){return 'Gracias, '+v('#s-art')+'. Escucharemos tu sesión entera. Si pasas a la final, te escribimos antes de la votación.';},toast:'Inscripción enviada',after:function(d){var n=LAST_ART;try{localStorage.removeItem('nw-sesion');}catch(e){}
+    var box=document.createElement('div');box.className='next-up';box.innerHTML='<h5>¿Y ahora qué?</h5><p>Cuéntalo en tus Stories: tus amigos estarán atentos para votarte si llegas a la final.</p><div class="btn-row"><button class="btn btn-primary" type="button" data-story="sesion">Crear mi imagen para Stories</button><a class="btn btn-outline" href="https://www.instagram.com/weare_newwave/" target="_blank" rel="noopener">Seguir a @weare_newwave ↗</a></div>';
+    box.querySelector('[data-story]').setAttribute('data-name',n);d.appendChild(box);}});
 bind('fLab',{tipo:'lab',consent:'#l-ok',groups:['#l-int'],req:[['#l-nom'],['#l-mail',function(x){return mailRe.test(x);}]],
   data:function(f){return {nombre:v('#l-nom'),email:v('#l-mail'),telefono:v('#l-tel'),actividad:$('#l-act').value,nivel:$('#l-niv').value,isla:$('#l-isla').value,intereses:vals(f,'interes')};},
   title:'Estás en la lista',msg:function(){return 'Te escribiremos en cuanto el Lab tenga fechas, antes de anunciarlo en redes.';},toast:'Apuntado a la lista del Lab'});
@@ -1949,6 +2082,41 @@ bind('fPrensa',{tipo:CONFIG.formEndpoint?'acreditacion':'contacto',consent:'#a-o
 bind('fContacto',{tipo:'contacto',consent:'#c-ok',req:[['#c-nom'],['#c-mail',function(x){return mailRe.test(x);}],['#c-msg']],
   data:function(){return {nombre:v('#c-nom'),email:v('#c-mail'),motivo:$('#c-mot').value,entidad:v('#c-org'),mensaje:v('#c-msg')};},
   title:'Mensaje enviado',msg:function(){return 'Gracias, '+v('#c-nom')+'. Te respondemos al correo que nos has dado.';},toast:'Mensaje enviado'});
+/* ---------- R19 · concurso en 3 pasos con autoguardado ---------- */
+(function(){var f=document.getElementById('fSesion');if(!f)return;var KEY='nw-sesion',cur=1,steps=$$('.wz',f),lis=$$('#wzSteps li');
+  var STEP_REQ={1:[['#s-art'],['#s-nom'],['#s-mail',function(x){return mailRe.test(x);}],['#s-ig']],2:[['#s-link',linkOk]]};
+  function save(){try{var d={};$$('input,select,textarea',f).forEach(function(el){if(!el.id&&el.type!=='checkbox')return;if(el.type==='checkbox'){if(el.name==='genero')(d.g=d.g||[]),el.checked&&d.g.push(el.value);return;}d[el.id]=el.value;});d.step=cur;localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+  function show(n,focus){cur=n;steps.forEach(function(s){s.hidden=+s.getAttribute('data-wz')!==n;});lis.forEach(function(l,i){l.classList.toggle('on',i===n-1);l.classList.toggle('ok',i<n-1);});
+    $('#wzFill').style.width=(n/3*100)+'%';if(n===3)summary();
+    if(focus){var t=steps[n-1].querySelector('input:not([type=checkbox]),textarea,select')||steps[n-1].querySelector('input');var top=f.getBoundingClientRect().top+scrollY-80;if(top<scrollY)scrollTo({top:top,behavior:'smooth'});if(t&&n!==3)t.focus({preventScroll:true});}}
+  function check(n){var ok=true;(STEP_REQ[n]||[]).forEach(function(r){var el=$(r[0]);var x=el.value.trim();if(!bad(el,!(r[1]?r[1](x):x)))ok=false;});
+    if(n===2){var box=$('#s-gen'),any=$$('input:checked',box).length>0;box.closest('.field').classList.toggle('bad',!any);if(!any)ok=false;}
+    if(!ok){var b=steps[n-1].querySelector('.bad input,.bad select,.bad textarea');if(b)b.focus();}return ok;}
+  function summary(){var g=$$('#s-gen input:checked').map(function(x){return x.value;}).join(', ');
+    var rows=[['Nombre artístico',v('#s-art')],['Correo',v('#s-mail')],['Instagram',v('#s-ig')],['Género',g],['Sesión',v('#s-link')]];
+    $('#wzSum').innerHTML='<h4>Revisa antes de enviar</h4><dl>'+rows.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1]||'—')+'</dd>';}).join('')+'</dl>';}
+  f.addEventListener('click',function(e){var nx=e.target.closest('[data-wz-next]'),pv=e.target.closest('[data-wz-prev]');
+    if(nx){e.preventDefault();if(check(cur)){show(cur+1,true);save();}}else if(pv){e.preventDefault();show(cur-1,true);save();}});
+  f.addEventListener('input',save);f.addEventListener('change',save);
+  f.addEventListener('keydown',function(e){if(e.key==='Enter'&&cur<3&&e.target.tagName==='INPUT'){e.preventDefault();var b=steps[cur-1].querySelector('[data-wz-next]');if(b)b.click();}});
+  /* si falla la validación final, volver al paso con el error */
+  f.addEventListener('submit',function(){setTimeout(function(){var b=f.querySelector('.bad');if(!b)return;var w=b.closest('.wz');if(w&&w.hidden){var n=+w.getAttribute('data-wz');show(n);var i=b.querySelector('input,select,textarea');if(i)i.focus();}},0);},true);
+  /* restaurar */
+  try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){var any=false;Object.keys(d).forEach(function(k){if(k==='g'||k==='step')return;var el=document.getElementById(k);if(el&&d[k]){el.value=d[k];any=true;if(k==='s-isla')el.dispatchEvent(new Event('change'));}});
+    if(d['s-muni']){var m=$('#s-muni');if(m)m.value=d['s-muni'];}
+    (d.g||[]).forEach(function(x){var c=$('#s-gen input[value="'+x+'"]');if(c)c.checked=true;});if(any){$('#wzSaved').hidden=false;show(Math.min(2,d.step||1));}}}catch(e){}
+  show(cur);
+  /* al enviar bien, borrar el borrador */
+  new MutationObserver(function(){if(!document.body.contains(f)){try{localStorage.removeItem(KEY);}catch(e){}}}).observe(f.parentNode,{childList:true});
+})();
+/* ---------- R19 · barra fija en móvil ---------- */
+(function(){var mb=$('#mbar');if(!mb)return;
+  mb.addEventListener('click',function(e){var t=e.target.closest('#mbTix');if(t&&t.getAttribute('aria-disabled')==='true'){e.preventDefault();toast('Las entradas aún no están a la venta. Te avisamos si te suscribes.');}});
+  var heroVis=false,acts=document.querySelector('#hero .acts');
+  function upd(){var h=location.hash.replace('#','');mb.classList.toggle('off',h==='panel'||(heroVis&&(!h||h==='inicio')));}
+  if(acts&&'IntersectionObserver' in window)new IntersectionObserver(function(en){heroVis=en[0].isIntersecting;upd();}).observe(acts);
+  window.addEventListener('hashchange',upd);upd();
+})();
 /* ---------- R15 · dossieres: tira de páginas y lector ---------- */
 var DOSS={
  'new-wave':{t:'New Wave',pdf:'pdf/New-Wave-Dossier.pdf',other:'lab',pages:['Portada','Qué es New Wave','El concurso','Ediciones','Artistas','En cifras','La web','New Wave Lab','Formas de trabajar con New Wave','Equipo y contacto']},
@@ -2001,9 +2169,9 @@ var DOSS={
     if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:d.t+' · Dossier',url:url}).catch(function(){});return;}
     copy(url).then(function(){toast('Enlace copiado');},function(){toast(url);});});
 })();
-$('#fSub').addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target,m=v('#n-mail'),ok=mailRe.test(m)&&$('#n-ok').checked;
+$('#fSub').addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target,m=v('#n-mail'),ok=mailRe.test(m);
   $('#n-err').hidden=ok;if(!ok)return;var b=f.querySelector('button');b.disabled=true;b.textContent='Enviando…';
-  send('suscripcion',{nombre:v('#n-nom'),email:m}).then(function(mode){done(f,'Ya estás dentro','Te llegará la próxima fecha antes de que salga en redes.',mode);if(mode!=='error')toast('Suscripción hecha');});});
+  send('suscripcion',{nombre:'',email:m,interes:$$('input[name=nl-int]:checked',f).map(function(x){return x.value;}).join(', ')}).then(function(mode){done(f,'Ya estás dentro','Te llegará la próxima fecha antes de que salga en redes.',mode);if(mode!=='error')toast('Suscripción hecha');});});
 
 /* ---------- panel (solo propietario, prototipo) ---------- */
 var PT=[
@@ -2072,14 +2240,26 @@ function startPanel(){
 /* ---------- v5: estado del concurso en portada ---------- */
 function applyState(){
   var open=!!CONFIG.contestOpen,N=CONFIG.next;
-  $('#actContest').textContent=open?'Abierto':'Cerrado';
-  $('#actContestSub').textContent=open?'Convocatoria abierta: envía tu sesión':'Abre al anunciar fecha · te avisamos';
-  $('#actNextSub').textContent='Edición '+String(N.num).padStart(2,'0')+' · '+(N.date?N.dateLabel+((CONFIG.ticketsIframe||CONFIG.ticketsUrl)?' · entradas a la venta':''):'próximamente');
+  var onSale=!!(N.date&&(CONFIG.ticketsIframe||CONFIG.ticketsUrl)),ctx=$('#actCtx');
+  $('#actTixT').textContent=onSale?'Compra tu entrada':'Entradas';
+  function lamp(el,on,txt){el.classList.toggle('on',on);el.querySelector('em').textContent=txt;el.closest('.act').classList.toggle('off',!on);syncDrLamp();}function syncDrLamp(){[['#actContest','#drLamp'],['#actTixL','#drLampT']].forEach(function(x){var a=$(x[0]),d=$(x[1]);if(a&&d){d.className=a.className;d.querySelector('em').textContent=a.querySelector('em').textContent;}});}
+  lamp($('#actTixL'),onSale,onSale?'A la venta':'Aún no disponible');
+  $('#actNextSub').textContent='Edición '+String(N.num).padStart(2,'0')+(N.date?' · '+N.dateLabel:'');
+  ctx.setAttribute('href','#participa');ctx.removeAttribute('data-go');
+  $('#actCtxT').textContent=open?'Envía tu sesión':'Participa en el concurso';
+  lamp($('#actContest'),open,open?'Abierto':'Aún no disponible');
+  $('#actContestSub').textContent=open?'Pincha en la edición '+String(N.num).padStart(2,'0'):'DJs de Canarias';
   var cta=$('#navCta');
-  if(N.date&&(CONFIG.ticketsIframe||CONFIG.ticketsUrl)){cta.textContent='Entradas';cta.setAttribute('href','#entradas');cta.setAttribute('data-go','entradas');}
-  else{cta.textContent='Participa';cta.setAttribute('href','#participa');cta.removeAttribute('data-go');}
   $$('[data-next]').forEach(function(el){el.innerHTML=nextHtml();});
   var fs=$('#sFields');if(fs){fs.disabled=!open;$('#sClosed').hidden=open;}
+  /* R19: barra fija en móvil. Entradas solo se puede pulsar si hay entradas a la venta */
+  var tixOn=!!(N.date&&(CONFIG.ticketsIframe||CONFIG.ticketsUrl)),mt=$('#mbTix');
+  var mp=$('#mbPart'),vo=CONFIG.vote&&CONFIG.vote.open;
+  mp.querySelector('b').textContent=vo?'Vota':'Participa';mp.setAttribute('href',vo?'#live':'#participa');if(vo)mp.setAttribute('data-go','live');else mp.removeAttribute('data-go');
+  $('#mbPartSub').textContent=vo?'Final en directo':open?'Concurso abierto':'Concurso cerrado';mp.classList.toggle('hot',open||!!vo);
+  mt.setAttribute('aria-disabled',tixOn?'false':'true');if(tixOn){mt.removeAttribute('tabindex');mt.setAttribute('data-go','entradas');}else{mt.setAttribute('tabindex','-1');mt.removeAttribute('data-go');}
+  $('#mbTixSub').textContent=tixOn?'Edición '+String(N.num).padStart(2,'0')+' · '+N.dateLabel:'Aún no a la venta';
+  var igF=$('#igF');if(igF&&CONFIG.igFollowers){var ig=fmt(CONFIG.igFollowers);igF.setAttribute('data-f',ig);igF.textContent=ig;}
   $('#partEyebrow').textContent=open?'Concurso · Convocatoria abierta':'Concurso · Convocatoria cerrada por ahora';
   var th=$('#thermo');th.hidden=!open;th.innerHTML=open?thermoHtml():'';
   $('#ola').hidden=!(open&&(CONFIG.stats.sesiones||0)>0);if(!$('#ola').hidden)renderOla();
@@ -2088,16 +2268,16 @@ function applyState(){
   if(!V.open&&vst&&vst>Date.now()){var ed0=V.ed||N.num;
     live.innerHTML='<div class="live-top"><div><span class="live-dot"><i></i>Final · Edición '+String(ed0).padStart(2,'0')+'</span><h2>La final está a punto de empezar</h2><p>La votación se abre en las Stories de @weare_newwave. Te avisamos por correo en cuanto empiece.</p></div></div>'+cdHtml(vst,'Empieza en')+
       '<form class="pf-form" id="pfForm" novalidate><input type="email" id="pfMail" placeholder="Tu correo" autocomplete="email" inputmode="email" aria-label="Tu correo"><button class="btn btn-primary" type="submit">Avísame cuando empiece</button></form>'+partsHtml(ed0);
-    live.hidden=false;$('#actVoteSub').innerHTML='La final empieza en <span data-cdshort="'+vst.getTime()+'">'+cdShort(vst-Date.now())+'</span>';
+    live.hidden=false;$('#actCtxT').textContent='La final';lamp($('#actContest'),true,'Pronto');$('#actContestSub').innerHTML='Empieza en <span data-cdshort="'+vst.getTime()+'">'+cdShort(vst-Date.now())+'</span>';ctx.setAttribute('href','#live');ctx.setAttribute('data-go','live');
     $('#pfForm').addEventListener('submit',function(ev){ev.preventDefault();var m=$('#pfMail').value.trim();if(!mailRe.test(m)){$('#pfMail').focus();toast('Escribe un correo válido.');return;}
       var b=this.querySelector('button');b.disabled=true;send('suscripcion',{email:m,nombre:'',interes:'Final edición '+ed0}).then(function(r){if(r==='error'){b.disabled=false;toast('No se ha podido enviar. Prueba otra vez en un momento.');return;}$('#pfForm').outerHTML='<p class="pf-ok"><b>Hecho.</b> Te escribimos cuando empiece la votación.</p>';});});
   }else if(V.open){var ed=V.ed||N.num;
     live.innerHTML='<div class="live-top"><div><span class="live-dot"><i></i>Final en directo · Edición '+String(ed).padStart(2,'0')+'</span><h2>Vota a tu finalista</h2><p>La votación es en las Stories de @weare_newwave'+(V.until?' hasta '+esc(V.until):' durante 24 horas')+'. Escucha sus sets aquí y vota allí.</p></div><a class="btn btn-primary" href="'+esc(V.url)+'" target="_blank" rel="noopener">Votar en Instagram ↗</a></div>'+
       partsHtml(ed,'Los finalistas aparecen aquí en cuanto los publiquemos.');
     live.hidden=false;
-    $('#actVoteSub').textContent='¡Votación abierta ahora!'+(V.until?' Hasta '+V.until:'');
-    cta.textContent='Vota';cta.setAttribute('href','#live');cta.setAttribute('data-go','live');
-  }else{live.hidden=true;live.innerHTML='';$('#actVoteSub').textContent='24 horas en Stories de @weare_newwave';}
+    $('#actCtxT').textContent='Vota en la final';lamp($('#actContest'),true,'En directo');$('#actContestSub').textContent='24 horas en Stories'+(V.until?' · hasta '+V.until:'');
+    ctx.setAttribute('href','#live');ctx.setAttribute('data-go','live');
+  }else{live.hidden=true;live.innerHTML='';}
   tickCd();
 }
 applyState();
@@ -2134,6 +2314,7 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('[data-de
 var NEXT0=JSON.parse(JSON.stringify(CONFIG.next));
 function applyCfg(c){if(!c||!c.web)return;var w=c.web;CONFIG.next=JSON.parse(JSON.stringify(NEXT0));
     ['ticketsUrl','ticketsIframe'].forEach(function(k){if(w[k]!=null&&w[k]!=='')CONFIG[k]=String(w[k]);});
+    if(w['ig.followers']!=null&&w['ig.followers']!==''){var igN=parseInt(String(w['ig.followers']).replace(/\D/g,''),10);if(igN)CONFIG.igFollowers=igN;}
     if(w.contestOpen!=null&&w.contestOpen!=='')CONFIG.contestOpen=/^(s[ií]|true|1|abierto)$/i.test(String(w.contestOpen).trim());
     ['num','date','dateLabel','venue','city','hours','guest','resident','deadline','poster'].forEach(function(k){var v=w['next.'+k];if(v!=null&&v!=='')CONFIG.next[k]=k==='num'?parseInt(v,10):String(v);});
     if(w['vote.open']!=null&&w['vote.open']!=='')CONFIG.vote.open=/^(s[ií]|true|1|abierto|abierta)$/i.test(String(w['vote.open']).trim());
@@ -2173,17 +2354,20 @@ function wlBody(){
 }
 function closeWelcome(){if(wl.open){if(wl.close)wl.close();else wl.removeAttribute('open');}lsSet('nw-wl-t',String(Date.now()));}
 function showWelcome(){
-  if(wlShown||(location.hash==='#panel'))return;var t=parseInt(lsGet('nw-wl-t')||'0',10);
+  return;/* R19: pop-up de bienvenida desactivado (Gabriel 16-dic) */if(wlShown||(location.hash==='#panel'))return;var t=parseInt(lsGet('nw-wl-t')||'0',10);
   var V=CONFIG.vote||{};
   if(V.open){if(lsGet('nw-wl-v')===String(V.ed)||Date.now()-t<6*36e5)return;lsSet('nw-wl-v',String(V.ed));}
-  else if(lsGet('nw-wl')==='done'||Date.now()-t<3*864e5)return;
-  wlShown=true;wlBody();setTimeout(function(){var h=location.hash;if(modal.open||(h&&h!=='#inicio')||!$('#reader').hidden){wlShown=false;return;}if(wl.showModal)wl.showModal();else wl.setAttribute('open','');},V.open?1500:12000);
+  else if(lsGet('nw-wl')==='done'||Date.now()-t<30*864e5)return;
+  wlShown=true;wlBody();
+  var fired=false,go=function(){if(fired)return;fired=true;window.removeEventListener('scroll',sc);var h=location.hash;if(modal.open||(h&&h!=='#inicio')||!$('#reader').hidden||!$('#drawer').hidden){wlShown=false;return;}lsSet('nw-wl-t',String(Date.now()));if(wl.showModal)wl.showModal();else wl.setAttribute('open','');};
+  var sc=function(){var d=document.documentElement;if(d.scrollTop>(d.scrollHeight-innerHeight)*.5)go();};
+  if(V.open)setTimeout(go,1500);else{setTimeout(go,20000);window.addEventListener('scroll',sc,{passive:true});}
 }
 wl.addEventListener('click',function(e){if(e.target===wl||e.target.closest('[data-wl-close]'))closeWelcome();});
 wl.addEventListener('cancel',function(){lsSet('nw-wl-t',String(Date.now()));});
 showWelcome();
 var ck=$('#cookies');
-if(!lsGet('nw-ck'))ck.hidden=false;
+/* R19: sin banner de cookies: solo se guardan preferencias que pide la persona (tema, idioma, avisos vistos, borrador del formulario) y la medición de visitas no usa cookies */
 ck.addEventListener('click',function(e){var b=e.target.closest('[data-ck]');if(!b)return;
   if(b.getAttribute('data-ck')==='info'){location.hash='#privacidad';return;}
   lsSet('nw-ck','1');ck.hidden=true;});
@@ -2206,6 +2390,9 @@ var I18N_RX=[
  [/^(\d)\.(?:er|º) GANADOR DEL CONCURSO$/,function(m){return ordEN(m[1]).toUpperCase()+' CONTEST WINNER';}],
  [/^Edición (\d+) · (\d\d\.\d\d\.\d\d)$/,function(m){return 'Edition '+m[1]+' · '+m[2];}],
  [/^Edición (\d+) · próximamente$/,function(m){return 'Edition '+m[1]+' · coming soon';}],
+ [/^Edición (\d+) · aún no a la venta, te avisamos$/,function(m){return 'Edition '+m[1]+' · not on sale yet, we\'ll let you know';}],
+ [/^Edición (\d+) · (.+) · aún no a la venta$/,function(m){return 'Edition '+m[1]+' · '+dateEN(m[2])+' · not on sale yet';}],
+ [/^Convocatoria abierta: pincha en la edición (\d+)$/,function(m){return 'Call open: play at edition '+m[1];}],
  [/^Edición (\d+) · (.+?)( · entradas a la venta)?$/,function(m){return 'Edition '+m[1]+' · '+dateEN(m[2])+(m[3]?' · tickets on sale':'');}],
  [/^Edición (\d+)$/,function(m){return 'Edition '+m[1];}],
  [/^Ediciones (\d+) y (\d+)$/,function(m){return 'Editions '+m[1]+' and '+m[2];}],
@@ -2330,4 +2517,5 @@ $('#langBtn2').addEventListener('click',function(){setLang(LANG==='en'?'es':'en'
 
 })();
 </script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script><script defer src="/_vercel/insights/script.js"></script>
 </body></html>
