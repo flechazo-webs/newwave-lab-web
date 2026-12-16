@@ -1583,7 +1583,7 @@ var CONFIG = {
   // Sesiones recibidas en la convocatoria abierta (en la web publicada llegan solas desde la hoja).
   stats: { sesiones: 0, municipios: {}, islas: {} },
   // Próxima edición. Rellena date/venue/hours cuando haya fecha; vacío = "pendiente".
-  next: { num: 9, title: "Edición 09", date: "", dateLabel: "Próximamente", venue: "", city: "Tenerife", hours: "", guest: "", deadline: "", poster: "" }
+  next: { num: 9, title: "Edición 09", date: "", dateLabel: "Próximamente", venue: "", city: "Tenerife", hours: "", guest: "", resident: "", deadline: "", poster: "" }
 };
 
 var root=document.documentElement;
@@ -1798,7 +1798,7 @@ function nextHtml(){
   return (N.poster?'<div class="poster-ph has-img"><img src="'+esc(N.poster)+'" alt="Cartel New Wave edición '+String(N.num).padStart(2,'0')+'" width="800" height="1000" loading="lazy"></div>':'<div class="poster-ph"><img class="i" src="brand/isotipo-dark-w.png" alt=""><span>New Wave</span></div>')+
    '<div class="event-info">'+(has?'<span class="status"><i></i>Fecha anunciada</span>':'')+
    '<div class="date-row"><div class="datebox"><b>'+String(N.num).padStart(2,'0')+'</b><span>Edición</span></div><div><h3>'+esc(N.dateLabel)+'</h3><div class="meta-list"><span>'+(N.venue?'<b>'+esc(N.venue)+'</b> · ':'')+esc(N.city)+'</span>'+(N.hours?'<span>'+esc(N.hours)+'</span>':'')+'</div></div></div>'+
-   '<div class="line-list"><div><span>Residente</span><b>New Wave</b></div><div><span>Ganador del concurso</span><b>'+(voting(N.num)?'Se decide en la votación':CONFIG.contestOpen?'Convocatoria abierta':'Lo elige el público')+'</b></div>'+(N.guest?'<div><span>DJ invitado</span><b>'+esc(N.guest)+'</b></div>':'')+'</div>'+
+   '<div class="line-list"><div><span>Residente</span><b>'+(N.resident?esc(N.resident):'Por anunciar')+'</b></div><div><span>Ganador del concurso</span><b>'+(voting(N.num)?'Se decide en la votación':CONFIG.contestOpen?'Convocatoria abierta':'Lo elige el público')+'</b></div>'+(N.guest?'<div><span>DJ invitado</span><b>'+esc(N.guest)+'</b></div>':'')+'</div>'+
    cdHtml(eventStart(N),'Faltan')+calHtml(N)+tix+
    (partsOf(N.num).length?'<div class="parts-h"><h5>'+(voting(N.num)?'Finalistas · votación abierta':'Participantes')+'</h5></div>'+partsHtml(N.num):'')+
    '<a class="link" style="white-space:normal" href="#participa">¿Quieres pinchar esa noche? Participa en el concurso →</a></div>';
@@ -2133,7 +2133,7 @@ var NEXT0=JSON.parse(JSON.stringify(CONFIG.next));
 function applyCfg(c){if(!c||!c.web)return;var w=c.web;CONFIG.next=JSON.parse(JSON.stringify(NEXT0));
     ['ticketsUrl','ticketsIframe'].forEach(function(k){if(w[k]!=null&&w[k]!=='')CONFIG[k]=String(w[k]);});
     if(w.contestOpen!=null&&w.contestOpen!=='')CONFIG.contestOpen=/^(s[ií]|true|1|abierto)$/i.test(String(w.contestOpen).trim());
-    ['num','date','dateLabel','venue','city','hours','guest','deadline','poster'].forEach(function(k){var v=w['next.'+k];if(v!=null&&v!=='')CONFIG.next[k]=k==='num'?parseInt(v,10):String(v);});
+    ['num','date','dateLabel','venue','city','hours','guest','resident','deadline','poster'].forEach(function(k){var v=w['next.'+k];if(v!=null&&v!=='')CONFIG.next[k]=k==='num'?parseInt(v,10):String(v);});
     if(w['vote.open']!=null&&w['vote.open']!=='')CONFIG.vote.open=/^(s[ií]|true|1|abierto|abierta)$/i.test(String(w['vote.open']).trim());
     CONFIG.vote.ed=parseInt(w['vote.ed'],10)||CONFIG.next.num;
     ['until','url','start'].forEach(function(k){var v=w['vote.'+k];if(v!=null&&v!=='')CONFIG.vote[k]=String(v);});
