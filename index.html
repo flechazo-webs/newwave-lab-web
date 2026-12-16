@@ -1349,7 +1349,7 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
       <div class="cd"><b>04</b><h4>Dónde se guardan</h4><p>En una hoja de Google de la cuenta de New Wave. No los vendemos ni los cedemos a nadie.</p></div>
       <div class="cd"><b>05</b><h4>Cuánto tiempo</h4><p>Mientras hagan falta para lo que nos pediste o hasta que nos pidas borrarlos.</p></div>
       <div class="cd"><b>06</b><h4>Tus derechos</h4><p>Puedes ver, corregir o borrar tus datos, o darte de baja, escribiendo a info.wearenewwave@gmail.com. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p></div>
-      <div class="cd"><b>07</b><h4>Cookies</h4><p>Sin cookies de publicidad ni de analítica. Tu navegador solo guarda el tema, el idioma y si ya viste los avisos.</p></div>
+      <div class="cd"><b>07</b><h4>Cookies</h4><p>No usamos cookies. Tu navegador solo guarda lo que tú eliges (tema, idioma, avisos vistos y el borrador del formulario del concurso). Contamos las visitas de forma anónima, sin cookies ni datos personales.</p></div>
     </div>
   </section>
 </section>
@@ -2298,7 +2298,7 @@ wl.addEventListener('click',function(e){if(e.target===wl||e.target.closest('[dat
 wl.addEventListener('cancel',function(){lsSet('nw-wl-t',String(Date.now()));});
 showWelcome();
 var ck=$('#cookies');
-if(!lsGet('nw-ck'))ck.hidden=false;
+/* R19: sin banner de cookies: solo se guardan preferencias que pide la persona (tema, idioma, avisos vistos, borrador del formulario) y la medición de visitas no usa cookies */
 ck.addEventListener('click',function(e){var b=e.target.closest('[data-ck]');if(!b)return;
   if(b.getAttribute('data-ck')==='info'){location.hash='#privacidad';return;}
   lsSet('nw-ck','1');ck.hidden=true;});
