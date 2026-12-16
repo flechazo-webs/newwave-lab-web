@@ -124,7 +124,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   background:radial-gradient(45% 50% at 70% 20%,color-mix(in srgb,var(--accent2) 34%,transparent),transparent 70%),radial-gradient(40% 45% at 25% 10%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%)}
 .iso-stage{position:relative;display:flex;align-items:center;justify-content:center;width:clamp(110px,22vw,170px);aspect-ratio:1/1;margin:0 auto 1.2rem;perspective:900px}
 .iso{width:72%;transform-style:preserve-3d;touch-action:none;cursor:grab;user-select:none;filter:drop-shadow(0 10px 30px var(--shadow))}
-.iso img{width:100%;pointer-events:none}
+.iso img{width:100%;height:auto;pointer-events:none}
 @keyframes spin3d{from{transform:rotateY(var(--offset,0deg))}to{transform:rotateY(calc(var(--offset,0deg) + 360deg))}}
 .hero-logo{height:clamp(24px,5vw,40px);width:auto;margin:0 auto}
 .hero-slogan{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(2rem,6.6vw,4.6rem);line-height:1;letter-spacing:.01em;margin:1.4rem auto 0;max-width:16ch}
@@ -157,7 +157,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (max-width:700px){.event{grid-template-columns:1fr}}
 .event .poster-ph{width:clamp(160px,22vw,220px);aspect-ratio:4/5;border-radius:18px;background:linear-gradient(160deg,var(--deep),#000 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;color:#fff;position:relative;overflow:hidden}
 @media (max-width:700px){.event .poster-ph{width:60%;max-width:200px;margin:0 auto}}
-.event .poster-ph img.i{width:40%;opacity:.95}
+.event .poster-ph img.i{width:40%;height:auto;opacity:.95}
 .event .poster-ph span{font-family:var(--display);text-transform:uppercase;font-size:1.3rem;letter-spacing:.04em}
 .event .poster-ph small{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;opacity:.8}
 .event-info{min-width:0;display:flex;flex-direction:column;gap:.9rem}
@@ -402,7 +402,7 @@ footer{border-top:1px solid var(--line);padding-block:2.6rem;margin-top:2rem}
 @media (max-width:480px){.foot{grid-template-columns:1fr}}
 .foot img{height:18px;width:auto;margin-bottom:.9rem}
 .foot p{color:var(--muted);font-size:.9rem;line-height:1.5}
-.foot h5{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 .8rem;font-weight:400}
+.foot .fh{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 .8rem;font-weight:400}
 .foot a{display:block;text-decoration:none;font-size:.92rem;margin-bottom:.55rem}
 .foot a:hover{color:var(--accent)}
 .legal{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--muted);font-size:.8rem}
@@ -471,7 +471,7 @@ footer{border-top:1px solid var(--line);padding-block:2.6rem;margin-top:2rem}
 .st2:hover{border-color:var(--accent);background:var(--surface2);transform:translateX(4px)}
 .st2 .n{width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;font-family:var(--head);font-weight:800;background:var(--fg);color:var(--bg);transition:background .25s,color .25s}
 .st2:hover .n{background:var(--accent);color:#0a0a0a}
-.st2 h4{font-family:var(--head);font-size:1rem}
+.st2 h3{font-family:var(--head);font-size:1rem;margin:0}
 .st2 p{font-size:.88rem;color:var(--muted);line-height:1.5;margin-top:.2rem}
 .vote{margin-top:1rem;border-radius:22px;padding:1.2rem 1.3rem;background:linear-gradient(135deg,#ff3d9a,#7b2bff 70%);color:#fff;display:grid;gap:.6rem}
 .vote h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(1.4rem,3.4vw,2rem);line-height:1}
@@ -981,7 +981,7 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
 @media(prefers-reduced-motion:reduce){.hbg-i,.hbg-l,.newsletter::before,.lab-teaser::before{animation:none}}
 
 /* R16 · auditoría: legibilidad en móvil, cartel de la próxima edición, pie y avisos */
-.tagline,.badge,.datebox span,.poster-ph small,.status,.tix-slot .k,.formula small,.artist .pop,.m .d,.m .more,.soon,.proto,.ro,.dt,.step .k,.pillar .k,.member .r,.cpy-h span,.dx-pt,.m small,.foot h5,.peak .v,.peak .l,.cdown .k{font-size:max(11px,.7rem)!important}
+.tagline,.badge,.datebox span,.poster-ph small,.status,.tix-slot .k,.formula small,.artist .pop,.m .d,.m .more,.soon,.proto,.ro,.dt,.step .k,.pillar .k,.member .r,.cpy-h span,.dx-pt,.m small,.foot .fh,.peak .v,.peak .l,.cdown .k{font-size:max(11px,.7rem)!important}
 .field label,.field .lab{font-size:.8rem!important}
 .event .poster-ph.has-img{padding:0;overflow:hidden;background:#000;display:block}
 .event .poster-ph.has-img img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1053,8 +1053,8 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
       <div class="brandrow">
         <div class="iso-stage">
           <div class="iso" id="iso">
-            <img class="dark-only" src="brand/isotipo-dark-w.webp" alt="" draggable="false">
-            <img class="light-only" src="brand/isotipo-light-w.webp" alt="" draggable="false">
+            <img class="dark-only" src="brand/isotipo-dark-w.webp" alt="" draggable="false" width="160" height="219">
+            <img class="light-only" src="brand/isotipo-light-w.webp" alt="" draggable="false" width="160" height="219">
           </div>
         </div>
         <img class="hero-logo dark-only" src="brand/logo-dark-w.webp" alt="New Wave" width="640" height="81">
@@ -1083,10 +1083,10 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
       <div>
         <div class="head" style="margin-bottom:1.2rem"><div><p class="eyebrow">El concurso</p><h2>Así funciona</h2></div></div>
         <div class="steps2">
-          <div class="st2 rv"><span class="n">1</span><div><h4>Envías tu sesión</h4><p>Un enlace de unos 30 minutos.</p></div></div>
-          <div class="st2 rv"><span class="n">2</span><div><h4>La escuchamos entera</h4><p>Selección y técnica.</p></div></div>
-          <div class="st2 rv"><span class="n">3</span><div><h4>Cuatro finalistas</h4><p>Las cuatro mejores van a votación del público.</p></div></div>
-          <div class="st2 rv"><span class="n">4</span><div><h4>Gana el más votado</h4><p>Y pincha en la siguiente edición.</p></div></div>
+          <div class="st2 rv"><span class="n">1</span><div><h3>Envías tu sesión</h3><p>Un enlace de unos 30 minutos.</p></div></div>
+          <div class="st2 rv"><span class="n">2</span><div><h3>La escuchamos entera</h3><p>Selección y técnica.</p></div></div>
+          <div class="st2 rv"><span class="n">3</span><div><h3>Cuatro finalistas</h3><p>Las cuatro mejores van a votación del público.</p></div></div>
+          <div class="st2 rv"><span class="n">4</span><div><h3>Gana el más votado</h3><p>Y pincha en la siguiente edición.</p></div></div>
         </div>
         <div class="vote rv">
           <h3>Cómo votar</h3>
@@ -1621,9 +1621,9 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
       <img class="light-only" src="brand/logo-light-w.webp" alt="New Wave" width="640" height="81">
       <p>Porque la música no tiene dueños, tiene futuro.</p>
     </div>
-    <div><h5>Eventos</h5><a href="#ediciones">Ediciones</a><a href="/ediciones">Todas las ediciones</a><a href="#entradas" data-go="entradas">Entradas</a><a href="#artistas">Artistas</a></div>
-    <div><h5>Participa</h5><a href="#participa">Concurso</a><a href="/concurso-djs-tenerife">Concurso de DJs en Tenerife</a><a href="#lab">New Wave Lab</a><a href="#suscribete" data-go="suscribete">Avísame</a><a href="#bases">Bases del concurso</a></div>
-    <div><h5>New Wave</h5><a href="#nosotros">Nosotros</a><a href="#dossieres">Dossieres</a><a href="#contacto">Contacto</a><a href="#prensa">Prensa</a><a href="#conducta">Código de conducta</a><a href="#privacidad">Aviso legal y privacidad</a><a href="https://www.instagram.com/weare_newwave/" target="_blank" rel="noopener">Instagram ↗</a></div>
+    <div><p class="fh">Eventos</p><a href="#ediciones">Ediciones</a><a href="/ediciones">Todas las ediciones</a><a href="#entradas" data-go="entradas">Entradas</a><a href="#artistas">Artistas</a></div>
+    <div><p class="fh">Participa</p><a href="#participa">Concurso</a><a href="/concurso-djs-tenerife">Concurso de DJs en Tenerife</a><a href="#lab">New Wave Lab</a><a href="#suscribete" data-go="suscribete">Avísame</a><a href="#bases">Bases del concurso</a></div>
+    <div><p class="fh">New Wave</p><a href="#nosotros">Nosotros</a><a href="#dossieres">Dossieres</a><a href="#contacto">Contacto</a><a href="#prensa">Prensa</a><a href="#conducta">Código de conducta</a><a href="#privacidad">Aviso legal y privacidad</a><a href="https://www.instagram.com/weare_newwave/" target="_blank" rel="noopener">Instagram ↗</a></div>
   </div>
   <div class="legal"><span>New Wave · Tenerife · 2025–2027</span><span>Actualizado: diciembre de 2026</span></div>
 </footer>
@@ -1925,7 +1925,7 @@ function nextHtml(){
   else tix='';
   var onSale=!!(has&&(CONFIG.ticketsIframe||CONFIG.ticketsUrl)),open=!!CONFIG.contestOpen,ic=function(on,t){return '<span class="lamp'+(on?' on':'')+'"><i></i><em>'+t+'</em></span>';};
   var duo='<div class="ev-duo"><a class="ev-cta'+(onSale?' on':'')+'" href="'+(onSale?(CONFIG.ticketsIframe?'#ev-tix':esc(CONFIG.ticketsUrl)):'#suscribete')+'"'+(onSale&&!CONFIG.ticketsIframe?' target="_blank" rel="noopener"':onSale?'':' data-go="suscribete"')+'><b>Entradas</b>'+ic(onSale,onSale?'A la venta':'Aún no disponible')+'<small>'+(onSale?'Compra la tuya':'Avísame cuando salgan')+' →</small></a><a class="ev-cta'+(open?' on':'')+'" href="#participa"><b>Participa</b>'+ic(open,open?'Abierto':'Aún no disponible')+'<small>'+(open?'Envía tu sesión':'Cómo funciona el concurso')+' →</small></a></div>';
-  return (N.poster?'<div class="poster-ph has-img"><img src="'+esc(wp(N.poster))+'" alt="Cartel New Wave edición '+String(N.num).padStart(2,'0')+'" width="800" height="1000" loading="lazy"></div>':'<div class="poster-ph"><img class="i" src="brand/isotipo-dark-w.webp" alt=""><span>New Wave</span></div>')+
+  return (N.poster?'<div class="poster-ph has-img"><img src="'+esc(wp(N.poster))+'" alt="Cartel New Wave edición '+String(N.num).padStart(2,'0')+'" width="800" height="1000" loading="lazy"></div>':'<div class="poster-ph"><img class="i" src="brand/isotipo-dark-w.webp" alt="" width="160" height="219"><span>New Wave</span></div>')+
    '<div class="event-info">'+(has?'<span class="status"><i></i>Fecha anunciada</span>':'')+duo+
    '<div class="date-row"><div class="datebox"><b>'+String(N.num).padStart(2,'0')+'</b><span>Edición</span></div><div><h3>'+esc(N.dateLabel)+'</h3><div class="meta-list"><span>'+(N.venue?'<b>'+esc(N.venue)+'</b> · ':'')+esc(N.city)+'</span>'+(N.hours?'<span>'+esc(N.hours)+'</span>':'')+'</div></div></div>'+
    '<div class="line-list"><div><span>Residente</span><b>'+(N.resident?esc(N.resident):'Por anunciar')+'</b></div><div><span>Ganador del concurso</span><b>'+(voting(N.num)?'Se decide en la votación':CONFIG.contestOpen?'Convocatoria abierta':'Lo elige el público')+'</b></div>'+(N.guest?'<div><span>DJ invitado</span><b>'+esc(N.guest)+'</b></div>':'')+'</div>'+
