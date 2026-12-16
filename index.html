@@ -2332,7 +2332,7 @@ function wlBody(){
 }
 function closeWelcome(){if(wl.open){if(wl.close)wl.close();else wl.removeAttribute('open');}lsSet('nw-wl-t',String(Date.now()));}
 function showWelcome(){
-  if(wlShown||(location.hash==='#panel'))return;var t=parseInt(lsGet('nw-wl-t')||'0',10);
+  return;/* R19: pop-up de bienvenida desactivado (Gabriel 16-dic) */if(wlShown||(location.hash==='#panel'))return;var t=parseInt(lsGet('nw-wl-t')||'0',10);
   var V=CONFIG.vote||{};
   if(V.open){if(lsGet('nw-wl-v')===String(V.ed)||Date.now()-t<6*36e5)return;lsSet('nw-wl-v',String(V.ed));}
   else if(lsGet('nw-wl')==='done'||Date.now()-t<30*864e5)return;
