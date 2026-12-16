@@ -1526,7 +1526,7 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
 var CONFIG = {
   // URL de la aplicación web de Google Apps Script (cuenta de Google de New Wave).
   // Vacío = los formularios se guardan en este prototipo.
-  formEndpoint: "",
+  formEndpoint: "https://script.google.com/macros/s/AKfycbwH31qFCKfSUJ17WNsmrS2ksOYMyFaVngeScXnzBplaHrKzQaQJIYqqj1C2q3C1ir06/exec",
   // Entradas de la próxima edición: enlace de la ticketera y, si la ticketera lo da, el iframe.
   ticketsUrl: "",
   ticketsIframe: "",
@@ -1866,7 +1866,7 @@ function send(tipo,data){
   data.tipo=tipo;data.fecha=new Date().toISOString();data.pagina=location.href.split('#')[0];
   if(CONFIG.formEndpoint){
     return fetch(CONFIG.formEndpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
-      .then(function(r){return r.ok?'ok':'error';}).catch(function(){return 'error';});
+      .then(function(r){return r.ok?r.json().then(function(j){return j&&j.ok?'ok':'error';},function(){return 'error';}):'error';}).catch(function(){return 'error';});
   }
   return ready.then(function(){if(!db||!uid)return 'demo';
     return db.doc(tipo+'/'+uid).set(data).then(function(){return 'ok';}).catch(function(){return 'demo';});});
