@@ -896,6 +896,38 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
 .act.solid small{color:rgba(10,10,10,.75)}
 .act.solid .ic{background:rgba(0,0,0,.14);color:#0a0a0a}
 .act.solid::before{background:#fff}
+/* R19-7 menú móvil jerárquico e interactivo */
+.dr-nav{display:flex;flex-direction:column;gap:.55rem}
+.drawer .dr-nav a{border-bottom:0;padding:0;text-transform:none;font-family:inherit;font-size:inherit;line-height:1.2}
+.dr-big{position:relative;display:flex;align-items:center;gap:.9rem;padding:1rem 1rem!important;border:1px solid var(--line)!important;border-radius:18px;overflow:hidden;color:var(--fg);isolation:isolate;transition:transform .2s,border-color .25s}
+.dr-big::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,var(--accent),#ff8a3d 60%,var(--accent2));transform:translateX(-101%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.dr-big::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;z-index:-1;background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);animation:drShine 5s ease-in-out infinite;animation-delay:calc(var(--i)*.6s)}
+@keyframes drShine{0%,60%{left:-60%}100%{left:130%}}
+.dr-big .dr-t{display:flex;flex-direction:column;flex:1;min-width:0}
+.dr-big b{font-family:var(--display);text-transform:uppercase;font-size:clamp(1.9rem,9vw,2.6rem);line-height:1;letter-spacing:-.01em;background:linear-gradient(90deg,var(--fg),var(--fg) 45%,var(--accent) 50%,var(--fg) 55%,var(--fg));background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:drTxt 6s ease-in-out infinite;animation-delay:calc(var(--i)*.6s)}
+@keyframes drTxt{0%,55%{background-position:100% 0}100%{background-position:0 0}}
+.dr-big small{color:var(--muted);font-size:.82rem;margin-top:.3rem;display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.dr-big .lamp{font-size:.64rem}
+.dr-n{font-family:var(--mono,monospace);font-size:.72rem;color:var(--accent);align-self:flex-start;margin-top:.2rem}
+.dr-ar{width:26px;height:26px;flex:none;color:var(--accent);transition:transform .25s}
+.dr-big:hover,.dr-big:focus-visible,.dr-big:active{border-color:transparent!important}
+.dr-big:hover::before,.dr-big:focus-visible::before,.dr-big:active::before{transform:none}
+.dr-big:hover b,.dr-big:focus-visible b,.dr-big:active b{background:none;color:#0a0a0a;-webkit-background-clip:initial;background-clip:initial;animation:none}
+.dr-big:hover small,.dr-big:hover .dr-n,.dr-big:hover .dr-ar,.dr-big:active small,.dr-big:active .dr-n,.dr-big:active .dr-ar{color:#0a0a0a}
+.dr-big:hover .dr-ar,.dr-big:active .dr-ar{transform:translateX(4px) rotate(-45deg)}
+.dr-big:active{transform:scale(.98)}
+.dr-big[aria-current="page"]{border-color:var(--accent)!important}
+.dr-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:.35rem}
+.dr-sm{display:flex;justify-content:space-between;align-items:center;padding:.85rem 1rem!important;border-radius:14px;background:color-mix(in srgb,var(--fg) 5%,transparent);color:var(--muted);font-weight:600;font-size:1rem!important;transition:background .2s,color .2s,transform .15s}
+.dr-sm svg{width:16px;height:16px;opacity:.6;transition:transform .2s,opacity .2s}
+.dr-sm:hover,.dr-sm:active,.dr-sm[aria-current="page"]{color:var(--fg);background:color-mix(in srgb,var(--fg) 11%,transparent)}
+.dr-sm:hover svg,.dr-sm:active svg{transform:translate(2px,-2px);opacity:1}
+.dr-sm:active{transform:scale(.97)}
+.dr-sm[aria-current="page"]{box-shadow:inset 0 0 0 1px var(--accent)}
+.drawer:not([hidden]) .dr-big,.drawer:not([hidden]) .dr-sm,.drawer:not([hidden]) .btn-row{animation:drIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,9)*55ms)}
+@keyframes drIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.drawer .btn-row{margin-top:1.4rem}
+@media(prefers-reduced-motion:reduce){.dr-big::after,.dr-big b{animation:none}.drawer:not([hidden]) .dr-big,.drawer:not([hidden]) .dr-sm,.drawer:not([hidden]) .btn-row{animation:none}}
 .drawer-more{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:1rem 0 .6rem;font-size:.95rem}
 .drawer-more a{color:var(--muted);text-decoration:none}
 .nl-chips{display:flex;gap:.5rem;flex-wrap:wrap}
@@ -965,16 +997,18 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
     <img class="light-only" src="brand/logo-light-w.webp" alt="New Wave" style="height:17px;width:auto">
     <button class="icon-btn" id="drawerClose" type="button" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <nav aria-label="Menú móvil">
-    <a href="#inicio">Inicio</a>
-    <a href="#ediciones">Ediciones</a>
-    <a href="#artistas">Artistas</a>
-    <a href="#participa">Participa</a>
-    <a href="#lab">Lab</a>
-    <a href="#nosotros">Nosotros</a>
-    <a href="#dossieres">Dossieres</a>
-    <a href="#contacto">Contacto</a>
-    <a href="#panel" class="panel-link" hidden>Panel</a>
+  <nav aria-label="Menú móvil" class="dr-nav">
+    <a href="#ediciones" class="dr-big" style="--i:1"><span class="dr-n">01</span><span class="dr-t"><b>Ediciones</b><small>Carteles, fotos y ganadores</small></span><svg class="dr-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#artistas" class="dr-big" style="--i:2"><span class="dr-n">02</span><span class="dr-t"><b>Artistas</b><small>Quién ha pasado por la cabina</small></span><svg class="dr-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#participa" class="dr-big" style="--i:3"><span class="dr-n">03</span><span class="dr-t"><b>Participa</b><small>Concurso de DJs <span class="lamp" id="drLamp"><i></i><em>Aún no disponible</em></span></small></span><svg class="dr-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="dr-grid">
+      <a href="#nosotros" class="dr-sm" style="--i:4">Nosotros<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <a href="#lab" class="dr-sm" style="--i:5">Lab<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <a href="#dossieres" class="dr-sm" style="--i:6">Dossieres<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <a href="#contacto" class="dr-sm" style="--i:7">Contacto<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <a href="#inicio" class="dr-sm" style="--i:8">Inicio<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <a href="#panel" class="dr-sm panel-link" hidden>Panel</a>
+    </div>
   </nav>
   <div class="btn-row">
     <a href="#entradas" class="btn btn-primary" data-go="entradas">Entradas</a>
@@ -2186,7 +2220,7 @@ function applyState(){
   var open=!!CONFIG.contestOpen,N=CONFIG.next;
   var onSale=!!(N.date&&(CONFIG.ticketsIframe||CONFIG.ticketsUrl)),ctx=$('#actCtx');
   $('#actTixT').textContent=onSale?'Compra tu entrada':'Entradas';
-  function lamp(el,on,txt){el.classList.toggle('on',on);el.querySelector('em').textContent=txt;el.closest('.act').classList.toggle('off',!on);}
+  function lamp(el,on,txt){el.classList.toggle('on',on);el.querySelector('em').textContent=txt;el.closest('.act').classList.toggle('off',!on);if(el.id==='actContest')syncDrLamp();}function syncDrLamp(){var a=$('#actContest'),d=$('#drLamp');if(a&&d){d.className=a.className;d.querySelector('em').textContent=a.querySelector('em').textContent;}}
   lamp($('#actTixL'),onSale,onSale?'A la venta':'Aún no disponible');
   $('#actNextSub').textContent='Edición '+String(N.num).padStart(2,'0')+' · '+(onSale?N.dateLabel:N.date?N.dateLabel+' · aún no a la venta':'aún no a la venta, te avisamos');
   ctx.setAttribute('href','#participa');ctx.removeAttribute('data-go');
