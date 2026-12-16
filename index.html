@@ -1583,7 +1583,7 @@ var CONFIG = {
   // Sesiones recibidas en la convocatoria abierta (en la web publicada llegan solas desde la hoja).
   stats: { sesiones: 0, municipios: {}, islas: {} },
   // Próxima edición. Rellena date/venue/hours cuando haya fecha; vacío = "pendiente".
-  next: { num: 9, title: "Edición 09", date: "2027-01-16", dateLabel: "Sábado 16 de enero", venue: "", city: "Santa Cruz de Tenerife", hours: "23:00 – 06:00", guest: "", deadline: "", poster: "ed/e09-p.jpg" }
+  next: { num: 9, title: "Edición 09", date: "", dateLabel: "Próximamente", venue: "", city: "Tenerife", hours: "", guest: "", deadline: "", poster: "" }
 };
 
 var root=document.documentElement;
@@ -2129,7 +2129,8 @@ window.nwDemo=nwDemo;
 document.addEventListener('click',function(ev){var b=ev.target.closest('[data-demo]');if(!b)return;var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on?'true':'false');nwDemo(b.getAttribute('data-demo'),on);toast(on?'Vista previa activada. Ve a Inicio para verla.':'Vista previa desactivada.');});
 
 /* ---------- v5: ajustes desde la hoja de Google (pestaña "web") ---------- */
-function applyCfg(c){if(!c||!c.web)return;var w=c.web;
+var NEXT0=JSON.parse(JSON.stringify(CONFIG.next));
+function applyCfg(c){if(!c||!c.web)return;var w=c.web;CONFIG.next=JSON.parse(JSON.stringify(NEXT0));
     ['ticketsUrl','ticketsIframe'].forEach(function(k){if(w[k]!=null&&w[k]!=='')CONFIG[k]=String(w[k]);});
     if(w.contestOpen!=null&&w.contestOpen!=='')CONFIG.contestOpen=/^(s[ií]|true|1|abierto)$/i.test(String(w.contestOpen).trim());
     ['num','date','dateLabel','venue','city','hours','guest','deadline','poster'].forEach(function(k){var v=w['next.'+k];if(v!=null&&v!=='')CONFIG.next[k]=k==='num'?parseInt(v,10):String(v);});
