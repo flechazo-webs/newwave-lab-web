@@ -904,6 +904,17 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
 .next-up h5{font-size:1rem;margin-bottom:.3rem}
 .story-prev img{max-height:56vh;width:auto;margin:0 auto;display:block;border-radius:14px}
 @media (max-width:759px){.mb-t[aria-disabled="true"]{background:var(--surface2);color:var(--fg);border:1px solid var(--line)}}
+/* R19-6 portada: piloto encendido / apagado */
+.lamp{display:inline-flex;align-items:center;gap:.35rem;margin-left:.5rem;vertical-align:middle;font-family:var(--mono);font-size:max(11px,.62rem);letter-spacing:.06em;text-transform:uppercase;font-weight:400;opacity:.9}
+.lamp em{font-style:normal}
+.lamp i{width:9px;height:9px;border-radius:50%;background:#6b6f80;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.lamp.on i{background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6),0 0 10px rgba(61,220,132,.8);animation:igp 2s infinite}
+.act.off{background:color-mix(in srgb,var(--surface) 70%,transparent)!important;border-color:var(--line)!important;color:var(--fg)}
+.act.off .ic{filter:grayscale(1);opacity:.55;background:rgba(255,255,255,.06)!important;color:var(--muted)!important}
+.act.off b>span:first-child{opacity:.75}
+.act.off small{color:var(--muted)!important}
+.act.solid.off::before{background:var(--accent)}
+.act.solid.off:hover,.act.solid.off:focus-visible{color:#0a0a0a}
 /* R19-4 ficha: sesión */
 .ses-btn{margin:.2rem 0 1rem;align-self:flex-start}
 :root[data-theme="light"] .grain{opacity:.06}
@@ -998,8 +1009,8 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
       <p class="hero-sign">Porque la música no tiene dueños, tiene futuro</p>
       <p class="hero-context"><strong>House, tech house y minimal house</strong> en Tenerife. Y un concurso que da a DJs de Canarias su primer club.</p>
       <nav class="acts" aria-label="Lo más buscado">
-        <a class="act a1 solid" id="actTix" href="#entradas" data-go="entradas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M13 6v12" stroke-dasharray="2 2"/></svg></span><span><b id="actTixT">Entradas</b><small id="actNextSub">Edición 09 · próximamente</small></span><span class="go">→</span></a>
-        <a class="act a2" id="actCtx" href="#participa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M21 12h-3"/></svg></span><span><b><span id="actCtxT">Participa en el concurso</span><span class="tagline" id="actContest">Cerrado</span></b><small id="actContestSub">Envía tu sesión y pincha en un club</small></span><span class="go">→</span></a>
+        <a class="act a1 solid" id="actTix" href="#entradas" data-go="entradas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M13 6v12" stroke-dasharray="2 2"/></svg></span><span><b><span id="actTixT">Entradas</span><span class="lamp" id="actTixL"><i></i><em>Apagado</em></span></b><small id="actNextSub">Edición 09 · próximamente</small></span><span class="go">→</span></a>
+        <a class="act a2" id="actCtx" href="#participa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M21 12h-3"/></svg></span><span><b><span id="actCtxT">Participa en el concurso</span><span class="lamp" id="actContest"><i></i><em>Apagado</em></span></b><small id="actContestSub">Envía tu sesión y pincha en un club</small></span><span class="go">→</span></a>
       </nav>
     </div>
     <div class="collage-wrap"><div class="collage" id="collage" aria-label="Artistas ganadores"></div><button class="cl-pause" type="button" id="clPause" aria-pressed="false" aria-label="Pausar el carrusel">❚❚</button></div>
@@ -2175,10 +2186,12 @@ function applyState(){
   var open=!!CONFIG.contestOpen,N=CONFIG.next;
   var onSale=!!(N.date&&(CONFIG.ticketsIframe||CONFIG.ticketsUrl)),ctx=$('#actCtx');
   $('#actTixT').textContent=onSale?'Compra tu entrada':'Entradas';
+  function lamp(el,on,txt){el.classList.toggle('on',on);el.querySelector('em').textContent=txt;el.closest('.act').classList.toggle('off',!on);}
+  lamp($('#actTixL'),onSale,onSale?'A la venta':'Aún no disponible');
   $('#actNextSub').textContent='Edición '+String(N.num).padStart(2,'0')+' · '+(onSale?N.dateLabel:N.date?N.dateLabel+' · aún no a la venta':'aún no a la venta, te avisamos');
   ctx.setAttribute('href','#participa');ctx.removeAttribute('data-go');
   $('#actCtxT').textContent=open?'Envía tu sesión':'Participa en el concurso';
-  $('#actContest').textContent=open?'Abierto':'Cerrado';
+  lamp($('#actContest'),open,open?'Abierto':'Aún no disponible');
   $('#actContestSub').textContent=open?'Convocatoria abierta: pincha en la edición '+String(N.num).padStart(2,'0'):'Abre al anunciar fecha · te avisamos';
   var cta=$('#navCta');
   $$('[data-next]').forEach(function(el){el.innerHTML=nextHtml();});
@@ -2199,14 +2212,14 @@ function applyState(){
   if(!V.open&&vst&&vst>Date.now()){var ed0=V.ed||N.num;
     live.innerHTML='<div class="live-top"><div><span class="live-dot"><i></i>Final · Edición '+String(ed0).padStart(2,'0')+'</span><h2>La final está a punto de empezar</h2><p>La votación se abre en las Stories de @weare_newwave. Te avisamos por correo en cuanto empiece.</p></div></div>'+cdHtml(vst,'Empieza en')+
       '<form class="pf-form" id="pfForm" novalidate><input type="email" id="pfMail" placeholder="Tu correo" autocomplete="email" inputmode="email" aria-label="Tu correo"><button class="btn btn-primary" type="submit">Avísame cuando empiece</button></form>'+partsHtml(ed0);
-    live.hidden=false;$('#actCtxT').textContent='La final';$('#actContest').textContent='Pronto';$('#actContestSub').innerHTML='Empieza en <span data-cdshort="'+vst.getTime()+'">'+cdShort(vst-Date.now())+'</span>';ctx.setAttribute('href','#live');ctx.setAttribute('data-go','live');
+    live.hidden=false;$('#actCtxT').textContent='La final';lamp($('#actContest'),true,'Pronto');$('#actContestSub').innerHTML='Empieza en <span data-cdshort="'+vst.getTime()+'">'+cdShort(vst-Date.now())+'</span>';ctx.setAttribute('href','#live');ctx.setAttribute('data-go','live');
     $('#pfForm').addEventListener('submit',function(ev){ev.preventDefault();var m=$('#pfMail').value.trim();if(!mailRe.test(m)){$('#pfMail').focus();toast('Escribe un correo válido.');return;}
       var b=this.querySelector('button');b.disabled=true;send('suscripcion',{email:m,nombre:'',interes:'Final edición '+ed0}).then(function(r){if(r==='error'){b.disabled=false;toast('No se ha podido enviar. Prueba otra vez en un momento.');return;}$('#pfForm').outerHTML='<p class="pf-ok"><b>Hecho.</b> Te escribimos cuando empiece la votación.</p>';});});
   }else if(V.open){var ed=V.ed||N.num;
     live.innerHTML='<div class="live-top"><div><span class="live-dot"><i></i>Final en directo · Edición '+String(ed).padStart(2,'0')+'</span><h2>Vota a tu finalista</h2><p>La votación es en las Stories de @weare_newwave'+(V.until?' hasta '+esc(V.until):' durante 24 horas')+'. Escucha sus sets aquí y vota allí.</p></div><a class="btn btn-primary" href="'+esc(V.url)+'" target="_blank" rel="noopener">Votar en Instagram ↗</a></div>'+
       partsHtml(ed,'Los finalistas aparecen aquí en cuanto los publiquemos.');
     live.hidden=false;
-    $('#actCtxT').textContent='Vota en la final';$('#actContest').textContent='En directo';$('#actContestSub').textContent='24 horas en Stories'+(V.until?' · hasta '+V.until:'');
+    $('#actCtxT').textContent='Vota en la final';lamp($('#actContest'),true,'En directo');$('#actContestSub').textContent='24 horas en Stories'+(V.until?' · hasta '+V.until:'');
     ctx.setAttribute('href','#live');ctx.setAttribute('data-go','live');
   }else{live.hidden=true;live.innerHTML='';}
   tickCd();
