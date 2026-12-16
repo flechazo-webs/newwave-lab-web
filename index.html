@@ -896,6 +896,48 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
 .act.solid small{color:rgba(10,10,10,.75)}
 .act.solid .ic{background:rgba(0,0,0,.14);color:#0a0a0a}
 .act.solid::before{background:#fff}
+/* R20 entrevistas */
+.iv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.4rem;align-items:start}
+.iv-stage{position:relative;width:min(360px,calc((100svh - 220px)*.5625));aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(74,91,255,.55);isolation:isolate}
+.iv-stage video{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.iv-prog{position:absolute;top:10px;left:12px;right:12px;height:3px;border-radius:3px;background:rgba(255,255,255,.25);z-index:2}
+.iv-prog i{display:block;height:100%;width:0;border-radius:3px;background:#fff;transition:width .25s linear}
+.iv-big{position:absolute;left:50%;top:44%;translate:-50% -50%;display:flex;align-items:center;gap:.5rem;padding:.8rem 1.2rem;border-radius:999px;border:0;background:var(--accent);color:#0a0a0a;font-weight:800;cursor:pointer;z-index:2;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:ivPulse 2.2s ease-in-out infinite;transition:opacity .25s;white-space:nowrap}
+.iv-big svg{width:20px;height:20px}
+@keyframes ivPulse{50%{transform:scale(1.06)}}
+.iv-stage.loud .iv-big{opacity:0;pointer-events:none}
+.iv-snd{position:absolute;top:22px;right:12px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:1.05rem;cursor:pointer;backdrop-filter:blur(6px)}
+.iv-nav{position:absolute;top:50%;translate:0 -50%;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer;opacity:0;transition:opacity .2s;backdrop-filter:blur(6px)}
+.iv-nav.prev{left:10px}.iv-nav.next{right:10px}
+.iv-stage:hover .iv-nav,.iv-stage:focus-within .iv-nav{opacity:1}
+.iv-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:3.5rem 1rem 1rem;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;display:flex;flex-direction:column;gap:.2rem}
+.iv-cap b{font-family:var(--display);text-transform:uppercase;font-size:1.6rem;line-height:1}
+.iv-ord{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#ffb08f}
+.iv-act{display:flex;gap:.45rem;margin-top:.55rem;flex-wrap:wrap}
+.iv-act .btn-outline{color:#fff;border-color:rgba(255,255,255,.5)}
+.iv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.9rem .7rem}
+.iv-it{display:flex;flex-direction:column;gap:.45rem;padding:0;border:0;background:none;color:var(--fg);text-align:left;cursor:pointer;font:inherit}
+.iv-it .th{position:relative;display:block;aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.iv-it .th img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .3s;filter:saturate(.85) brightness(.8)}
+.iv-it .th::after{content:"▶";position:absolute;left:8px;bottom:10px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;background:rgba(0,0,0,.55);color:#fff}
+.iv-it .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent);transition:width .25s linear}
+.iv-it:hover .th img{transform:scale(1.06);filter:none}
+.iv-it:hover .th{transform:translateY(-3px)}
+.iv-it.on .th{border-color:var(--accent)}.iv-it.on .th img{filter:none}
+.iv-it.on .th::after{content:"●";color:var(--accent)}
+.iv-it .tx b{display:block;font-weight:700;font-size:.95rem}
+.iv-it .tx small{color:var(--muted);font-size:.78rem}
+@media(max-width:759px){.iv{grid-template-columns:1fr;gap:.9rem}.iv-stage{width:100%;aspect-ratio:auto;height:min(58svh,calc((100vw - 32px)*1.5))}.iv-nav{opacity:1}
+ .iv-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.6rem;padding-bottom:.4rem;scrollbar-width:none}.iv-list::-webkit-scrollbar{display:none}
+ .iv-it{flex:none;width:92px;scroll-snap-align:center}.iv-it .tx small{display:none}.iv-it .tx b{font-size:.78rem}}
+.iv-chip{position:absolute;top:10px;left:10px;z-index:3;display:flex;align-items:center;gap:.35rem;padding:.3rem .6rem;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-family:var(--mono);font-size:max(10px,.62rem);letter-spacing:.06em;text-transform:uppercase;backdrop-filter:blur(6px)}
+.iv-chip i{font-style:normal;color:var(--accent)}
+.modal-pic.has-iv{position:relative}
+.iv-open{position:absolute;left:50%;bottom:18px;translate:-50% 0;display:flex;align-items:center;gap:.5rem;padding:.75rem 1.15rem;border-radius:999px;border:0;background:var(--accent);color:#0a0a0a;font-weight:800;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45);white-space:nowrap;font:inherit;font-weight:800}
+.iv-open svg{width:18px;height:18px}.iv-open small{font-weight:600;opacity:.7}
+.modal-pic.iv-on video{width:100%;height:100%;max-height:calc(100dvh - 24px);object-fit:contain;background:#000}
+@media (max-width:720px){.modal-pic.iv-on video{max-height:70vh}}
+@media(prefers-reduced-motion:reduce){.iv-big{animation:none}}
 /* R19-8 portada más corta y animada, menú con Entradas/Participa, CTA doble en la edición */
 .hw-in span,.hw-in em{display:inline-block;opacity:0;transform:translateY(.45em) rotate(2deg);animation:hwIn .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.15s + var(--d)*.09s)}
 @keyframes hwIn{to{opacity:1;transform:none}}
@@ -1150,6 +1192,21 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
     <h1 class="big">Artis<span>tas</span></h1>
     <p class="lead">Ganadores del concurso e invitados de nuestras noches. Abre una ficha para escucharles o contratarles.</p>
   </div>
+  <section class="section tight iv-sec" id="entrevistas" aria-label="Entrevistas a los ganadores">
+    <div class="head"><div><p class="eyebrow">Entrevistas</p><h2>Conócelos</h2><p>Siete ganadores, siete conversaciones. Toca uno para verlo.</p></div></div>
+    <div class="iv">
+      <div class="iv-stage" id="ivStage">
+        <video id="ivV" playsinline muted preload="none" poster="iv/kavy.webp" aria-label="Entrevista"></video>
+        <div class="iv-prog" aria-hidden="true"><i id="ivBar"></i></div>
+        <button class="iv-big" type="button" id="ivBig" aria-label="Ver con sonido"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Ver con sonido</span></button>
+        <button class="iv-snd" type="button" id="ivSnd" aria-label="Activar sonido">🔇</button>
+        <button class="iv-nav prev" type="button" id="ivPrev" aria-label="Anterior">‹</button>
+        <button class="iv-nav next" type="button" id="ivNext" aria-label="Siguiente">›</button>
+        <div class="iv-cap"><span class="iv-ord" id="ivOrd"></span><b id="ivName"></b><div class="iv-act"><button class="btn btn-sm btn-primary" type="button" id="ivFicha">Ver ficha</button><a class="btn btn-sm btn-outline" id="ivIg" href="#" target="_blank" rel="noopener">Instagram ↗</a></div></div>
+      </div>
+      <div class="iv-list" id="ivList" role="list"></div>
+    </div>
+  </section>
   <section class="section tight">
     <div class="head"><div><p class="eyebrow">Ganadores del concurso</p><h2>Lanzados por New Wave</h2><p>Siete artistas que debutaron en un club gracias al voto del público.</p></div></div>
     <div class="artists-grid" id="artistsGrid"></div>
@@ -1714,6 +1771,9 @@ var ARTISTS={
  deiss:{name:'Deiss',ord:'6.º',photo:'winners-full/deiss.jpg',votes:982,ed:6,bio:'',genre:'',isla:'',ig:'',sc:'',mc:'',yt:'',mail:'',avail:true},
  kavy:{name:'Kavy JR',ord:'7.º',photo:'winners-full/kavy-jr.jpg',votes:1860,ed:7,bio:'',genre:'',isla:'',ig:'',sc:'',mc:'',yt:'',mail:'',avail:true}
 };
+/* R20: entrevistas en vídeo (iv/<clave>.mp4, portada iv/<clave>.webp, miniatura -s.webp) y su reel en Instagram */
+var IV={kavy:{r:'Dc9PQHAqC-v',d:'1:23'},deiss:{r:'DbBpB21h5Xr',d:'1:53'},ruben:{r:'DYxneNsNCx5',d:'1:17'},aitor:{r:'DXDHlnTijbT',d:'1:13'},lio:{r:'DT8ly_vjHdb',d:'1:47'},bayryz:{r:'DSam9T_CJ_U',d:'1:38'},guille:{r:'DQSLFs6CMDu',d:'1:18'}};
+var IVK=Object.keys(IV);
 /* Han pinchado con nosotros: DJs invitados, según los carteles de cada edición. eds = ediciones en las que pincharon. */
 var PLAYED=[
  {name:'Sergiodnine',eds:[3,7]},
@@ -1943,7 +2003,7 @@ $('[data-newsletter]').innerHTML='<div><h2>Entérate antes que nadie</h2><p>Te a
 
 /* ---------- tarjetas ---------- */
 function artistCard(key){var a=ARTISTS[key],e=EDS[a.ed-1];
-  return '<button class="artist" type="button" data-artist="'+key+'"><span class="pop"><b>'+fmt(a.votes)+'</b> votos en su final<br>Edición '+e.n+' · '+e.date+'</span><img class="ph" src="'+wp(a.photo)+'" alt="'+esc(a.name)+'" loading="lazy" width="480" height="640"><span class="m"><span class="n">'+esc(a.name)+'</span><span class="d">'+a.ord+' GANADOR · '+e.date+'</span><span class="more">VER FICHA →</span></span></button>';}
+  return '<button class="artist" type="button" data-artist="'+key+'">'+(IV[key]?'<span class="iv-chip"><i>▶</i>Entrevista</span>':'')+'<span class="pop"><b>'+fmt(a.votes)+'</b> votos en su final<br>Edición '+e.n+' · '+e.date+'</span><img class="ph" src="'+wp(a.photo)+'" alt="'+esc(a.name)+'" loading="lazy" width="480" height="640"><span class="m"><span class="n">'+esc(a.name)+'</span><span class="d">'+a.ord+' GANADOR · '+e.date+'</span><span class="more">VER FICHA →</span></span></button>';}
 function edCard(e,small){var a=e.w?ARTISTS[e.w]:null;
   return '<button class="ed-card" type="button" data-ed="'+e.n+'"><span class="pic"><img src="'+e.img+'-s.webp" alt="Cartel New Wave '+e.date+'" loading="lazy" width="800" height="1000"><span class="ov">'+(a?'Ganador: <b>'+esc(a.name)+'</b><br>'+fmt(a.votes)+' votos':'Edición especial sin concurso')+'<br>Ver la noche →</span></span><span class="m"><span class="badge'+(e.special?' hot':'')+'">'+e.date+'</span><span class="t">'+esc(e.title)+'</span><span class="w">'+(a?'Ganador: '+esc(a.name):'Edición especial')+'</span></span></button>';}
 var keys=Object.keys(ARTISTS);
@@ -1980,7 +2040,8 @@ function artistModal(key){var a=ARTISTS[key],e=EDS[a.ed-1];
   var ses=sessionOf(key),sesB=ses?'<a class="btn btn-primary ses-btn" href="'+esc(ses)+'" target="_blank" rel="noopener">▶ Escuchar su sesión ganadora ↗</a>':'';
   var hire=a.mail?'<div class="mailrow"><code>'+esc(a.mail)+'</code><button type="button" data-copy="'+esc(a.mail)+'">Copiar</button><a class="btn btn-primary" href="mailto:'+esc(a.mail)+'?subject='+encodeURIComponent('Bolo para '+a.name)+'">Escribir</a></div>'
     :'<p class="missing">La contratación se gestiona a través de New Wave.</p>';
-  openModal('<div class="modal-pic"><img src="'+wp(a.photo)+'" alt="'+esc(a.name)+'"></div><div class="modal-body"><span class="badge">'+a.ord+' GANADOR DEL CONCURSO</span><h3 id="modalTitle">'+esc(a.name)+'</h3>'+(a.avail?'<span class="avail">Disponible para bolos</span>':'')+'<p class="desc">'+esc(bio)+'</p>'+sesB+
+  if(IV[key])links.push('<a class="btn btn-outline" href="https://www.instagram.com/reel/'+IV[key].r+'/" target="_blank" rel="noopener">Entrevista en Instagram ↗</a>');
+  openModal('<div class="modal-pic'+(IV[key]?' has-iv':'')+'" id="mPic"><img src="'+wp(a.photo)+'" alt="'+esc(a.name)+'">'+(IV[key]?'<button class="iv-open" type="button" data-ivplay="'+key+'"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Ver su entrevista <small>'+IV[key].d+'</small></button>':'')+'</div><div class="modal-body"><span class="badge">'+a.ord+' GANADOR DEL CONCURSO</span><h3 id="modalTitle">'+esc(a.name)+'</h3>'+(a.avail?'<span class="avail">Disponible para bolos</span>':'')+'<p class="desc">'+esc(bio)+'</p>'+sesB+
    '<div class="kv"><div><span>Su noche</span><b>Edición '+e.n+' · '+e.date+'</b></div><div><span>Votos en su final</span><b>'+fmt(a.votes)+'</b></div><div><span>Estilo</span><b>'+esc(a.genre||'House')+'</b></div>'+(a.isla?'<div><span>Isla</span><b>'+esc(a.isla)+'</b></div>':'')+'</div>'+
    '<div class="prof">'+(links.length?'<div><h5>Escúchale y síguele</h5><div class="links" style="margin-top:.5rem">'+links.join('')+'</div></div>':'')+
    '<div><h5>Contratación</h5><div style="margin-top:.5rem">'+hire+'</div></div></div>'+
@@ -2215,6 +2276,41 @@ function startPanel(){
   $('#pq').addEventListener('input',function(e){pq=e.target.value.trim().toLowerCase();renderPanel();});
 }
 
+/* ---------- R20: entrevistas ---------- */
+(function(){
+  var V=$('#ivV');if(!V)return;
+  var list=$('#ivList'),stage=$('#ivStage'),cur=0,userSound=false;
+  list.innerHTML=IVK.map(function(k,i){var a=ARTISTS[k];return '<button class="iv-it" type="button" role="listitem" data-iv="'+i+'"><span class="th"><img src="iv/'+k+'-s.webp" alt="" loading="lazy" width="270" height="480"><i class="bar"></i></span><span class="tx"><b>'+esc(a.name)+'</b><small>'+a.ord+' ganador · '+IV[k].d+'</small></span></button>';}).join('');
+  function set(i,play){cur=(i+IVK.length)%IVK.length;var k=IVK[cur],a=ARTISTS[k];
+    V.poster='iv/'+k+'.webp';V.src='iv/'+k+'.mp4';
+    $('#ivName').textContent=a.name;$('#ivOrd').textContent=a.ord+' ganador · Edición '+a.ed;
+    $('#ivFicha').setAttribute('data-artist',k);$('#ivIg').href='https://www.instagram.com/reel/'+IV[k].r+'/';
+    $$('.iv-it',list).forEach(function(b,j){b.classList.toggle('on',j===cur);b.setAttribute('aria-current',j===cur?'true':'false');var br=$('.bar',b);if(br&&j!==cur)br.style.width='0';});
+    var it=$$('.iv-it',list)[cur];if(it&&list.scrollWidth>list.clientWidth+4)list.scrollTo({left:it.offsetLeft-list.clientWidth/2+it.clientWidth/2,behavior:'smooth'});
+    $('#ivBar').style.width='0';
+    if(play)V.play().catch(function(){});}
+  function sound(on){userSound=on;V.muted=!on;$('#ivSnd').textContent=on?'🔊':'🔇';$('#ivSnd').setAttribute('aria-label',on?'Quitar sonido':'Activar sonido');stage.classList.toggle('loud',on);}
+  V.addEventListener('timeupdate',function(){if(!V.duration)return;var p=(V.currentTime/V.duration*100)+'%';$('#ivBar').style.width=p;var b=$('.iv-it.on .bar',list);if(b)b.style.width=p;});
+  V.addEventListener('ended',function(){set(cur+1,true);});
+  V.addEventListener('play',function(){stage.classList.add('playing');});
+  V.addEventListener('pause',function(){stage.classList.remove('playing');});
+  $('#ivBig').addEventListener('click',function(){sound(true);V.currentTime=0;V.play().catch(function(){});});
+  $('#ivSnd').addEventListener('click',function(e){e.stopPropagation();sound(V.muted);if(!V.muted&&V.paused)V.play().catch(function(){});});
+  $('#ivPrev').addEventListener('click',function(e){e.stopPropagation();set(cur-1,true);});
+  $('#ivNext').addEventListener('click',function(e){e.stopPropagation();set(cur+1,true);});
+  V.addEventListener('click',function(){if(V.paused)V.play().catch(function(){});else if(!userSound){sound(true);V.currentTime=0;}else V.pause();});
+  list.addEventListener('click',function(e){var b=e.target.closest('[data-iv]');if(!b)return;sound(true);set(+b.getAttribute('data-iv'),true);});
+  document.addEventListener('keydown',function(e){if(location.hash!=='#artistas'||modal.open)return;var r=stage.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==='ArrowRight')set(cur+1,true);if(e.key==='ArrowLeft')set(cur-1,true);});
+  var sx=null;stage.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  stage.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)set(cur+(dx<0?1:-1),true);},{passive:true});
+  set(0,false);
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(en){var vis=en.isIntersecting&&en.intersectionRatio>.5;if(vis&&!reduce&&!modal.open)V.play().catch(function(){});else if(!vis)V.pause();});},{threshold:[0,.5,.8]}).observe(stage);
+  /* ficha: cambia la foto por el vídeo */
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-ivplay]');if(!b)return;var k=b.getAttribute('data-ivplay'),pic=$('#mPic');if(!V.paused)V.pause();
+    pic.innerHTML='<video src="iv/'+k+'.mp4" poster="iv/'+k+'.webp" controls autoplay playsinline></video>';pic.classList.add('iv-on');});
+  modal.addEventListener('close',function(){var v=$('#mPic video');if(v)v.pause();});
+})();
 /* ---------- v5: collage, ticker, reel, reveal, glow ---------- */
 (function(){
   var items=keys.map(function(k){var a=ARTISTS[k],e=EDS[a.ed-1];return '<button class="ci" type="button" data-artist="'+k+'"><img src="'+wp(a.photo)+'" alt="'+esc(a.name)+'" loading="lazy"><span class="cap"><b>'+esc(a.name)+'</b>'+a.ord+' ganador · '+fmt(a.votes)+' votos</span></button>';});
