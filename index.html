@@ -1117,6 +1117,21 @@ dialog.tixd[open] .txw{animation:txin .28s cubic-bezier(.2,.8,.2,1)}
 /* R22-3 con texto y precios, el cartel se queda arriba y se ve entero */
 .event:has(.ev-desc){align-items:start}
 @media (min-width:701px){.event:has(.ev-desc) .poster-ph{width:clamp(200px,26vw,300px);position:sticky;top:92px}}
+/* R22-4 portada: el próximo evento, lo primero que se ve */
+.hnx{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.85rem;margin:0 0 1.4rem;padding:.6rem .75rem .6rem .6rem;border-radius:20px;border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));background:color-mix(in srgb,var(--surface) 70%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);color:var(--fg);text-decoration:none;text-align:left;max-width:560px;box-shadow:0 18px 50px -24px color-mix(in srgb,var(--accent) 70%,transparent);transition:transform .2s,border-color .2s}
+.hnx[hidden]{display:none}
+.hnx:hover{border-color:var(--accent);transform:translateY(-2px)}.hnx:active{transform:scale(.985)}
+.hnx img{width:58px;height:72px;object-fit:cover;border-radius:12px;background:#000;display:block}
+.hnx .tx2{display:grid;gap:.18rem;min-width:0}
+.hnx .k{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:max(11px,.68rem);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.hnx .k i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:hnxp 1.8s ease-in-out infinite}
+@keyframes hnxp{50%{opacity:.25}}
+.hnx b{font-family:var(--head);font-weight:800;font-size:clamp(1.05rem,4.6vw,1.35rem);line-height:1.12}
+.hnx-d{white-space:nowrap}
+.hnx small{color:var(--muted);font-size:.82rem;line-height:1.35}
+.hnx .go2{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1rem;border-radius:999px;background:var(--accent);color:#0a0a0a;font-family:var(--head);font-weight:800;font-size:.9rem;white-space:nowrap}
+@media (max-width:420px){.hnx{grid-template-columns:auto minmax(0,1fr);}.hnx .go2{grid-column:1/-1;width:100%}}
+@media (prefers-reduced-motion:reduce){.hnx .k i{animation:none}}
 </style>
 
 <nav class="topnav" aria-label="Principal">
@@ -1180,6 +1195,7 @@ dialog.tixd[open] .txw{animation:txin .28s cubic-bezier(.2,.8,.2,1)}
   <header class="hero hero2" id="hero">
     <div class="hero-glow" aria-hidden="true"></div>
     <div>
+      <a class="hnx" id="heroNext" href="#entradas" data-go="entradas" hidden></a>
       <div class="brandrow">
         <div class="iso-stage">
           <div class="iso" id="iso">
@@ -2522,6 +2538,10 @@ function applyState(){
   $('#actCtxT').textContent=open?'Envía tu sesión':'Participa en el concurso';
   lamp($('#actContest'),open,open?'Abierto':'Aún no disponible');
   $('#actContestSub').textContent=open?'Pincha en la edición '+String(N.num).padStart(2,'0'):'DJs de Canarias';
+  /* R22-4: próximo evento arriba del todo en la portada */
+  var hn=$('#heroNext');if(hn){if(N.date){var td=new Date(),dd=/^\d{4}-\d{2}-\d{2}$/.test(N.date)?Math.round((Date.parse(N.date+'T00:00:00Z')-Date.UTC(td.getFullYear(),td.getMonth(),td.getDate()))/864e5):0;
+    hn.innerHTML=(N.poster?'<img src="'+esc(wp(N.poster).replace(/-p\.webp$/,'-s.webp'))+'" alt="" width="58" height="72">':'<span></span>')+'<span class="tx2"><span class="k"><i></i>Próximo evento</span><b>'+esc(N.dateLabel)+'</b><small>Edición '+String(N.num).padStart(2,'0')+(N.venue?' · '+esc(N.venue):'')+(N.hours?' · '+esc(N.hours):'')+(dd>1?' · <span class="hnx-d">Faltan '+dd+' días</span>':dd===1?' · <span class="hnx-d">Es mañana</span>':'')+'</small></span><span class="go2">'+(onSale?'Entradas →':'Ver →')+'</span>';
+    hn.hidden=false;}else{hn.hidden=true;hn.innerHTML='';}}
   var cta=$('#navCta');
   $$('[data-next]').forEach(function(el){el.innerHTML=nextHtml();});
   var fs=$('#sFields');if(fs){fs.disabled=!open;$('#sClosed').hidden=open;}
