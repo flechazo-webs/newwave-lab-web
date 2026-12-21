@@ -2069,7 +2069,7 @@ document.addEventListener('click',function(ev){if(!ev.target.closest('[data-ics]
 function nextHtml(){
   var N=CONFIG.next,has=!!N.date;
   var tix;
-  if(tixSrc()&&has) tix='<div class="tix-buy"><span class="k">Entradas</span>'+((N.prices||[]).length?'<ul class="tix-pr">'+N.prices.map(function(x){return '<li><span><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></span><strong>'+esc(x[2])+'</strong></li>';}).join('')+'</ul>':'')+'<a class="btn btn-primary tix-go" href="#entradas" data-tix>Comprar entradas</a><small class="tix-note">Compra aquí mismo, sin salir de la web. Pago seguro con Fourvenues.</small></div>';
+  if(tixSrc()&&has) tix='<div class="tix-buy"><span class="k">Entradas</span>'+((N.prices||[]).length?'<ul class="tix-pr">'+N.prices.map(function(x){return '<li><span><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></span><strong>'+esc(x[2])+'</strong></li>';}).join('')+'</ul>':'')+'<a class="btn btn-primary tix-go" href="#entradas" data-tix>Comprar entradas</a><small class="tix-note">Compra aquí mismo, sin salir de la web. Pago seguro con Fourvenues, gastos de gestión aparte.</small></div>';
   else if(CONFIG.ticketsUrl) tix='<div class="tix-slot"><span class="k">Entradas</span><p>Entradas a la venta.</p><div class="btn-row"><a class="btn btn-primary" href="'+esc(CONFIG.ticketsUrl)+'" target="_blank" rel="noopener">Comprar entradas ↗</a></div></div>';
   else tix='';
   var onSale=!!(has&&(tixSrc()||CONFIG.ticketsUrl)),open=!!CONFIG.contestOpen,ic=function(on,t){return '<span class="lamp'+(on?' on':'')+'"><i></i><em>'+t+'</em></span>';};
