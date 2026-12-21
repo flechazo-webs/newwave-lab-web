@@ -1107,7 +1107,7 @@ dialog.tixd::backdrop{background:rgba(0,0,0,.78);-webkit-backdrop-filter:blur(6p
 dialog.tixd[open] .txw{animation:txin .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes txin{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
 @media (max-width:720px){
- dialog.tixd{width:100vw;height:100dvh;margin:0}
+ dialog.tixd{width:100vw;height:100dvh;max-height:none;margin:0}
  .txw{border-radius:0;border:0;height:100%;max-height:none}
  .tx-h{padding-top:calc(.7rem + env(safe-area-inset-top,0px))}
  dialog.tixd[open] .txw{animation-name:txup}
