@@ -1084,9 +1084,9 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
 .tix-go{width:100%;justify-content:center;min-height:54px;font-size:1.02rem}
 .tix-note{color:var(--muted);font-size:.78rem;text-align:center;line-height:1.45}
 /* R22-2 ventana de compra: centrada en ordenador, a pantalla completa en móvil */
-dialog.tixd{border:0;padding:0;background:transparent;color:var(--fg);width:min(600px,calc(100vw - 24px));height:min(860px,calc(100dvh - 24px));max-width:none;max-height:none;margin:auto;overflow:visible}
+dialog.tixd{border:0;padding:0;background:transparent;color:var(--fg);width:min(560px,calc(100vw - 24px));height:auto;max-width:none;max-height:calc(100dvh - 24px);margin:auto;overflow:visible}
 dialog.tixd::backdrop{background:rgba(0,0,0,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.txw{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;border-radius:26px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 30px 90px -20px rgba(0,0,0,.8)}
+.txw{max-height:calc(100dvh - 24px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;border-radius:26px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 30px 90px -20px rgba(0,0,0,.8)}
 .tx-h{position:static;margin:0;display:flex;align-items:center;gap:.8rem;padding:.75rem .8rem .75rem .9rem;border-bottom:1px solid var(--line);background:linear-gradient(120deg,color-mix(in srgb,var(--deep) 55%,var(--surface)),var(--surface) 70%)}
 .tx-h img{width:44px;height:55px;object-fit:cover;border-radius:9px;flex:none;background:#000}
 .tx-t{display:grid;gap:.1rem;min-width:0;flex:1}
@@ -1095,8 +1095,8 @@ dialog.tixd::backdrop{background:rgba(0,0,0,.78);-webkit-backdrop-filter:blur(6p
 .tx-t small{color:var(--muted);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tx-x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--fg);cursor:pointer;font-size:1.05rem;display:flex;align-items:center;justify-content:center}
 .tx-x:hover{border-color:var(--accent)}
-.tx-b{position:relative;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--bg)}
-.tx-b #fourvenues-iframe{min-height:100%}.tx-b iframe{display:block;width:100%;border:0}
+.tx-b{position:relative;min-height:min(430px,60dvh);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--bg)}
+.tx-b #fourvenues-iframe{min-height:100%}.tx-b iframe{display:block;width:100%;border:0;color-scheme:light}.tx-b.lt{background:#fff}
 .tx-b iframe.tx-plain{height:100%;min-height:70vh;background:#fff}
 .tx-load{position:absolute;inset:0;padding:1.5rem;text-align:center;line-height:1.5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;color:var(--muted);font-size:.9rem;pointer-events:none}
 .tx-load i{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:txspin .8s linear infinite}
@@ -1108,7 +1108,7 @@ dialog.tixd[open] .txw{animation:txin .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes txin{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
 @media (max-width:720px){
  dialog.tixd{width:100vw;height:100dvh;margin:0}
- .txw{border-radius:0;border:0}
+ .txw{border-radius:0;border:0;height:100%;max-height:none}
  .tx-h{padding-top:calc(.7rem + env(safe-area-inset-top,0px))}
  dialog.tixd[open] .txw{animation-name:txup}
 }
@@ -2087,13 +2087,15 @@ $$('[data-next]').forEach(function(el){el.innerHTML=nextHtml();});
 
 /* ---------- R22 · venta de entradas en una ventana, sin salir de la web ---------- */
 function tixSrc(){var v=String(CONFIG.ticketsIframe||'').trim(),m=v.match(/src\s*=\s*["']([^"']+)["']/i);if(m)v=m[1];return /^https:\/\//i.test(v)?v:'';}
+/* Fourvenues: solo la lista de entradas (hide=header; la información ya está en la ficha) y con el tema de la web */
+function tixUrl(){var u=tixSrc();if(!/fourvenues\.com\/assets\/iframe\//i.test(u))return u;var dark=root.getAttribute('data-theme')!=='light',add=[];if(!/[?&]hide=/.test(u))add.push('hide=header');if(dark&&!/[?&]theme=/.test(u))add.push('theme=dark');return add.length?u+(u.indexOf('?')<0?'?':'&')+add.join('&'):u;}
 function tixOnSale(){return !!(CONFIG.next.date&&tixSrc());}
 (function(){
   var d=$('#tixd');if(!d)return;var body=$('#tixB'),box=$('#fourvenues-iframe'),load=$('#tixLoad'),loaded='',last=null,hash0='';
   var vp=document.querySelector('meta[name=viewport]'),vp0=vp?vp.getAttribute('content'):'';
   function frame(){return box.querySelector('iframe');}
   function ready(){load.classList.add('off');}
-  function mount(){var src=tixSrc();if(!src||loaded===src)return;loaded=src;box.innerHTML='';load.classList.remove('off');
+  function mount(){var src=tixUrl();if(!src||loaded===src)return;if(loaded&&/fourvenues\.com\/assets\/iframe\//i.test(loaded))return;loaded=src;box.innerHTML='';load.classList.remove('off');body.classList.toggle('lt',root.getAttribute('data-theme')==='light');
     if(/fourvenues\.com\/assets\/iframe\//i.test(src)){
       /* Fourvenues cambia el viewport de la página (bloquea el zoom): lo devolvemos a como estaba */
       if(vp&&window.MutationObserver)new MutationObserver(function(){if(vp.getAttribute('content')!==vp0)vp.setAttribute('content',vp0);}).observe(vp,{attributes:true,attributeFilter:['content']});
