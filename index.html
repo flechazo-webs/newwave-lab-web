@@ -1066,6 +1066,57 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
 .event .poster-ph.has-img img{width:100%;height:100%;object-fit:cover;display:block}
 .foot a{padding:.25rem 0;margin-bottom:.3rem}
 .wl-legal{display:block;margin-top:.6rem;font-size:.75rem}.wl-legal a{color:inherit}
+/* R22 · venta de entradas (Fourvenues) */
+/* R22-1 ficha del evento: etiqueta, texto, precios y botón de compra */
+.ev-tag{display:inline-block;margin:.35rem 0 .1rem;font-family:var(--mono);font-size:max(11px,.7rem);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.ev-desc{display:grid;gap:.5rem;color:var(--muted);font-size:.93rem;line-height:1.6}
+.ev-desc details{display:grid;gap:.5rem}.ev-desc details p{margin-top:.5rem}
+.ev-desc summary{cursor:pointer;color:var(--fg);font-weight:600;font-size:.86rem;list-style:none;display:inline-flex;align-items:center;gap:.35rem;min-height:32px}
+.ev-desc summary::-webkit-details-marker{display:none}.ev-desc summary::after{content:"+";font-family:var(--mono);color:var(--accent)}
+.ev-desc details[open] summary{display:none}
+.tix-buy{border:1px solid var(--line);border-radius:20px;padding:1rem 1.1rem 1.1rem;background:var(--bg);display:grid;gap:.75rem}
+.tix-buy .k{font-family:var(--mono);font-size:max(11px,.7rem);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tix-pr{list-style:none;margin:0;padding:0;display:grid}
+.tix-pr li{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 0;border-top:1px solid var(--line)}
+.tix-pr li:last-child{border-bottom:1px solid var(--line)}
+.tix-pr span{display:grid;gap:.1rem;min-width:0}.tix-pr b{font-weight:600;font-size:.95rem}.tix-pr small{color:var(--muted);font-size:.8rem}
+.tix-pr strong{font-family:var(--display);font-weight:400;font-size:1.35rem;white-space:nowrap}
+.tix-go{width:100%;justify-content:center;min-height:54px;font-size:1.02rem}
+.tix-note{color:var(--muted);font-size:.78rem;text-align:center;line-height:1.45}
+/* R22-2 ventana de compra: centrada en ordenador, a pantalla completa en móvil */
+dialog.tixd{border:0;padding:0;background:transparent;color:var(--fg);width:min(600px,calc(100vw - 24px));height:min(860px,calc(100dvh - 24px));max-width:none;max-height:none;margin:auto;overflow:visible}
+dialog.tixd::backdrop{background:rgba(0,0,0,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.txw{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;border-radius:26px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 30px 90px -20px rgba(0,0,0,.8)}
+.tx-h{position:static;margin:0;display:flex;align-items:center;gap:.8rem;padding:.75rem .8rem .75rem .9rem;border-bottom:1px solid var(--line);background:linear-gradient(120deg,color-mix(in srgb,var(--deep) 55%,var(--surface)),var(--surface) 70%)}
+.tx-h img{width:44px;height:55px;object-fit:cover;border-radius:9px;flex:none;background:#000}
+.tx-t{display:grid;gap:.1rem;min-width:0;flex:1}
+.tx-t .k{font-family:var(--mono);font-size:max(11px,.68rem);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.tx-t b{font-family:var(--head);font-weight:800;font-size:1.05rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-t small{color:var(--muted);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--fg);cursor:pointer;font-size:1.05rem;display:flex;align-items:center;justify-content:center}
+.tx-x:hover{border-color:var(--accent)}
+.tx-b{position:relative;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--bg)}
+.tx-b #fourvenues-iframe{min-height:100%}.tx-b iframe{display:block;width:100%;border:0}
+.tx-b iframe.tx-plain{height:100%;min-height:70vh;background:#fff}
+.tx-load{position:absolute;inset:0;padding:1.5rem;text-align:center;line-height:1.5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;color:var(--muted);font-size:.9rem;pointer-events:none}
+.tx-load i{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:txspin .8s linear infinite}
+.tx-load.off{display:none}
+@keyframes txspin{to{transform:rotate(360deg)}}
+.tx-f{margin:0;display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;padding:.6rem .95rem calc(.6rem + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);font-size:.76rem;color:var(--muted)}
+.tx-f a{color:var(--fg);text-underline-offset:3px}
+dialog.tixd[open] .txw{animation:txin .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes txin{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+@media (max-width:720px){
+ dialog.tixd{width:100vw;height:100dvh;margin:0}
+ .txw{border-radius:0;border:0}
+ .tx-h{padding-top:calc(.7rem + env(safe-area-inset-top,0px))}
+ dialog.tixd[open] .txw{animation-name:txup}
+}
+@keyframes txup{from{transform:translateY(100%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){dialog.tixd[open] .txw{animation:none}.tx-load i{animation-duration:2s}}
+/* R22-3 con texto y precios, el cartel se queda arriba y se ve entero */
+.event:has(.ev-desc){align-items:start}
+@media (min-width:701px){.event:has(.ev-desc) .poster-ph{width:clamp(200px,26vw,300px);position:sticky;top:92px}}
 </style>
 
 <nav class="topnav" aria-label="Principal">
@@ -1733,6 +1784,11 @@ html{background-color:var(--bg);background-image:radial-gradient(72vw 460px at -
 </div>
 <nav class="mbar" id="mbar" aria-label="Accesos rápidos"><a class="mb-t" id="mbTix" href="#entradas" aria-disabled="true" tabindex="-1"><b>Entradas</b><small id="mbTixSub">Aún no a la venta</small></a><a class="mb-p" id="mbPart" href="#participa"><b>Participa</b><small id="mbPartSub">Concurso cerrado</small></a></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="tixd" id="tixd" aria-labelledby="tixT"><div class="txw">
+  <header class="tx-h"><img id="tixImg" src="brand/isotipo-dark-w.webp" alt="" width="48" height="60"><div class="tx-t"><span class="k" id="tixK">Entradas</span><b id="tixT">New Wave</b><small id="tixS"></small></div><button class="tx-x" type="button" id="tixX" aria-label="Cerrar">✕</button></header>
+  <div class="tx-b" id="tixB"><div class="tx-load" id="tixLoad"><i></i><span>Cargando la venta de entradas…</span></div><div id="fourvenues-iframe"></div></div>
+  <footer class="tx-f"><span>Pago seguro con Fourvenues</span><a id="tixAlt" href="#" target="_blank" rel="noopener">¿No carga? Ábrela en Fourvenues ↗</a></footer>
+</div></dialog>
 <dialog class="welcome" id="welcome" aria-labelledby="wlTitle"><div class="wl">
   <button class="x" type="button" data-wl-close aria-label="Cerrar">✕</button>
   <div class="top"><img src="brand/isotipo-dark-w.webp" alt=""><span class="k" id="wlKicker">Concurso New Wave</span><h2 id="wlTitle">¿Quieres pinchar en el próximo New Wave?</h2></div>
@@ -1751,8 +1807,9 @@ var CONFIG = {
   // Vacío = los formularios se guardan en este prototipo.
   formEndpoint: "https://script.google.com/macros/s/AKfycbwH31qFCKfSUJ17WNsmrS2ksOYMyFaVngeScXnzBplaHrKzQaQJIYqqj1C2q3C1ir06/exec",
   // Entradas de la próxima edición: enlace de la ticketera y, si la ticketera lo da, el iframe.
-  ticketsUrl: "",
-  ticketsIframe: "",
+  // R22: ticketsIframe admite la dirección del script de Fourvenues (o la etiqueta <script> entera) o la de un iframe normal.
+  ticketsUrl: "https://www.fourvenues.com/new-wave/2R7F",
+  ticketsIframe: "https://www.fourvenues.com/assets/iframe/new-wave/2R7F",
   // Enlaces de pago (por ejemplo, Stripe Payment Links) para el Lab.
   pay: { taller: "", mentoria: "" },
   // Concurso: false = formulario visible pero bloqueado ("convocatoria cerrada").
@@ -1766,7 +1823,10 @@ var CONFIG = {
   // Sesiones recibidas en la convocatoria abierta (en la web publicada llegan solas desde la hoja).
   stats: { sesiones: 0, municipios: {}, islas: {} },
   // Próxima edición. Rellena date/venue/hours cuando haya fecha; vacío = "pendiente".
-  next: { num: 9, title: "Edición 09", date: "", dateLabel: "Próximamente", venue: "", city: "Tenerife", hours: "", guest: "", resident: "", deadline: "", poster: "" }
+  next: { num: 9, title: "Edición 09", date: "2027-01-16", dateLabel: "Sábado 16 de enero", venue: "Bulan Social Club", city: "Santa Cruz de Tenerife", hours: "23:00 – 06:00", guest: "", resident: "", deadline: "", poster: "ed/e09-p.jpg",
+    // R22: texto y precios de la ficha del evento (de la página del evento en Fourvenues). prices: [nombre, nota, precio].
+    tag: "Opening 2027", desc: ["Empezamos el año como mejor sabemos: con música, cabina abierta y talento nuevo. El sábado 16 de enero llega la novena edición de New Wave, el primer evento de 2027.", "Después de ocho ediciones y siete ganadores que dieron el salto desde nuestro concurso a la cabina, volvemos a Bulan Social Club con más ganas que nunca. Una noche de house, tech house y minimal para quienes vienen a escuchar, a bailar y a descubrir a los DJs que vienen pisando fuerte."],
+    prices: [["Entrada general", "Sin consumición", "10 €"], ["Entrada general + consumición", "Incluye una consumición", "15 €"]], age: "+18" }
 };
 
 var root=document.documentElement;
@@ -1835,6 +1895,7 @@ var VIEWS=['inicio','ediciones','artistas','participa','lab','nosotros','dossier
 var ANCHORS={entrevistas:'artistas',acreditacion:'prensa',live:'inicio',entradas:'inicio',suscribete:'inicio',votar:'inicio','lab-inscripcion':'lab'};
 var isOwner=false;
 function route(){
+  if(window.nwTixOpen)return;
   var h=(location.hash||'').slice(1),view=h,anchor=null;
   if(ANCHORS[h]){view=ANCHORS[h];anchor=h;}
   var artKey=null;if(/^artista-/.test(h)&&ARTISTS[h.slice(8)]){artKey=h.slice(8);view='artistas';}
@@ -1848,6 +1909,7 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 document.addEventListener('click',function(e){
+  if(e.defaultPrevented)return;
   var a=e.target.closest('[data-go]');
   if(a&&location.hash==='#'+a.getAttribute('data-go')){e.preventDefault();route();}
   var sc=e.target.closest('[data-scroll]');
@@ -2007,19 +2069,63 @@ document.addEventListener('click',function(ev){if(!ev.target.closest('[data-ics]
 function nextHtml(){
   var N=CONFIG.next,has=!!N.date;
   var tix;
-  if(CONFIG.ticketsIframe) tix='<div class="tix-slot"><span class="k">Entradas</span><iframe src="'+esc(CONFIG.ticketsIframe)+'" title="Entradas New Wave" loading="lazy"></iframe></div>';
+  if(tixSrc()&&has) tix='<div class="tix-buy"><span class="k">Entradas</span>'+((N.prices||[]).length?'<ul class="tix-pr">'+N.prices.map(function(x){return '<li><span><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></span><strong>'+esc(x[2])+'</strong></li>';}).join('')+'</ul>':'')+'<a class="btn btn-primary tix-go" href="#entradas" data-tix>Comprar entradas</a><small class="tix-note">Compra aquí mismo, sin salir de la web. Pago seguro con Fourvenues.</small></div>';
   else if(CONFIG.ticketsUrl) tix='<div class="tix-slot"><span class="k">Entradas</span><p>Entradas a la venta.</p><div class="btn-row"><a class="btn btn-primary" href="'+esc(CONFIG.ticketsUrl)+'" target="_blank" rel="noopener">Comprar entradas ↗</a></div></div>';
   else tix='';
-  var onSale=!!(has&&(CONFIG.ticketsIframe||CONFIG.ticketsUrl)),open=!!CONFIG.contestOpen,ic=function(on,t){return '<span class="lamp'+(on?' on':'')+'"><i></i><em>'+t+'</em></span>';};
-  var duo='<div class="ev-duo"><a class="ev-cta'+(onSale?' on':'')+'" href="'+(onSale?(CONFIG.ticketsIframe?'#ev-tix':esc(CONFIG.ticketsUrl)):'#suscribete')+'"'+(onSale&&!CONFIG.ticketsIframe?' target="_blank" rel="noopener"':onSale?'':' data-go="suscribete"')+'><b>Entradas</b>'+ic(onSale,onSale?'A la venta':'Aún no disponible')+'<small>'+(onSale?'Compra la tuya':'Avísame cuando salgan')+' →</small></a><a class="ev-cta'+(open?' on':'')+'" href="#participa"><b>Participa</b>'+ic(open,open?'Abierto':'Aún no disponible')+'<small>'+(open?'Envía tu sesión':'Cómo funciona el concurso')+' →</small></a></div>';
+  var onSale=!!(has&&(tixSrc()||CONFIG.ticketsUrl)),open=!!CONFIG.contestOpen,ic=function(on,t){return '<span class="lamp'+(on?' on':'')+'"><i></i><em>'+t+'</em></span>';};
+  var duo='<div class="ev-duo"><a class="ev-cta'+(onSale?' on':'')+'" href="'+(onSale?(tixSrc()?'#entradas':esc(CONFIG.ticketsUrl)):'#suscribete')+'"'+(onSale&&!tixSrc()?' target="_blank" rel="noopener"':onSale?' data-tix':' data-go="suscribete"')+'><b>Entradas</b>'+ic(onSale,onSale?'A la venta':'Aún no disponible')+'<small>'+(onSale?'Compra la tuya':'Avísame cuando salgan')+' →</small></a><a class="ev-cta'+(open?' on':'')+'" href="#participa"><b>Participa</b>'+ic(open,open?'Abierto':'Aún no disponible')+'<small>'+(open?'Envía tu sesión':'Cómo funciona el concurso')+' →</small></a></div>';
   return (N.poster?'<div class="poster-ph has-img"><img src="'+esc(wp(N.poster))+'" alt="Cartel New Wave edición '+String(N.num).padStart(2,'0')+'" width="800" height="1000" loading="lazy"></div>':'<div class="poster-ph"><img class="i" src="brand/isotipo-dark-w.webp" alt="" width="160" height="219"><span>New Wave</span></div>')+
-   '<div class="event-info">'+(has?'<span class="status"><i></i>Fecha anunciada</span>':'')+duo+
-   '<div class="date-row"><div class="datebox"><b>'+String(N.num).padStart(2,'0')+'</b><span>Edición</span></div><div><h3>'+esc(N.dateLabel)+'</h3><div class="meta-list"><span>'+(N.venue?'<b>'+esc(N.venue)+'</b> · ':'')+esc(N.city)+'</span>'+(N.hours?'<span>'+esc(N.hours)+'</span>':'')+'</div></div></div>'+
+   '<div class="event-info">'+(has?'<span class="status"><i></i>'+(onSale?'Entradas a la venta':'Fecha anunciada')+'</span>':'')+duo+
+   '<div class="date-row"><div class="datebox"><b>'+String(N.num).padStart(2,'0')+'</b><span>Edición</span></div><div><h3>'+esc(N.dateLabel)+'</h3>'+(has&&N.tag?'<span class="ev-tag">'+esc(N.tag)+(N.age?' · '+esc(N.age):'')+'</span>':'')+'<div class="meta-list"><span>'+(N.venue?'<b>'+esc(N.venue)+'</b> · ':'')+esc(N.city)+'</span>'+(N.hours?'<span>'+esc(N.hours)+'</span>':'')+'</div></div></div>'+
    '<div class="line-list"><div><span>Residente</span><b>'+(N.resident?esc(N.resident):'Por anunciar')+'</b></div><div><span>Ganador del concurso</span><b>'+(voting(N.num)?'Se decide en la votación':CONFIG.contestOpen?'Convocatoria abierta':'Lo elige el público')+'</b></div>'+(N.guest?'<div><span>DJ invitado</span><b>'+esc(N.guest)+'</b></div>':'')+'</div>'+
-   cdHtml(eventStart(N),'Faltan')+calHtml(N)+(tix?tix.replace('class="tix-slot"','class="tix-slot" id="ev-tix"'):'')+
+   (has&&(N.desc||[]).length?'<div class="ev-desc"><p>'+esc(N.desc[0])+'</p>'+(N.desc.length>1?'<details><summary>Leer más</summary>'+N.desc.slice(1).map(function(t){return '<p>'+esc(t)+'</p>';}).join('')+'</details>':'')+'</div>':'')+
+   tix+cdHtml(eventStart(N),'Faltan')+calHtml(N)+
    (partsOf(N.num).length?'<div class="parts-h"><h5>'+(voting(N.num)?'Finalistas · votación abierta':'Participantes')+'</h5></div>'+partsHtml(N.num):'')+'</div>';
 }
 $$('[data-next]').forEach(function(el){el.innerHTML=nextHtml();});
+
+
+/* ---------- R22 · venta de entradas en una ventana, sin salir de la web ---------- */
+function tixSrc(){var v=String(CONFIG.ticketsIframe||'').trim(),m=v.match(/src\s*=\s*["']([^"']+)["']/i);if(m)v=m[1];return /^https:\/\//i.test(v)?v:'';}
+function tixOnSale(){return !!(CONFIG.next.date&&tixSrc());}
+(function(){
+  var d=$('#tixd');if(!d)return;var body=$('#tixB'),box=$('#fourvenues-iframe'),load=$('#tixLoad'),loaded='',last=null,hash0='';
+  var vp=document.querySelector('meta[name=viewport]'),vp0=vp?vp.getAttribute('content'):'';
+  function frame(){return box.querySelector('iframe');}
+  function ready(){load.classList.add('off');}
+  function mount(){var src=tixSrc();if(!src||loaded===src)return;loaded=src;box.innerHTML='';load.classList.remove('off');
+    if(/fourvenues\.com\/assets\/iframe\//i.test(src)){
+      /* Fourvenues cambia el viewport de la página (bloquea el zoom): lo devolvemos a como estaba */
+      if(vp&&window.MutationObserver)new MutationObserver(function(){if(vp.getAttribute('content')!==vp0)vp.setAttribute('content',vp0);}).observe(vp,{attributes:true,attributeFilter:['content']});
+      new MutationObserver(function(_,o){var f=frame();if(!f)return;o.disconnect();f.setAttribute('title','Entradas New Wave');f.addEventListener('load',ready);setTimeout(ready,6000);}).observe(box,{childList:true,subtree:true});
+      var sc=document.createElement('script');sc.src=src;sc.async=true;sc.onerror=function(){loaded='';load.querySelector('span').textContent='No se ha podido cargar la venta. Ábrela en Fourvenues con el enlace de abajo.';load.querySelector('i').style.display='none';};document.head.appendChild(sc);
+    }else{var f=document.createElement('iframe');f.className='tx-plain';f.src=src;f.title='Entradas New Wave';f.addEventListener('load',ready);box.appendChild(f);}
+  }
+  function open(){if(!tixOnSale())return false;var N=CONFIG.next;
+    $('#tixK').textContent='Entradas · Edición '+String(N.num).padStart(2,'0');$('#tixT').textContent=N.dateLabel;$('#tixS').textContent=[N.venue,N.hours].filter(Boolean).join(' · ');
+    if(N.poster)$('#tixImg').src=wp(N.poster).replace(/-p\.webp$/,'-s.webp');
+    var alt=$('#tixAlt');if(/^https:\/\//.test(CONFIG.ticketsUrl||'')){alt.href=CONFIG.ticketsUrl;alt.hidden=false;}else alt.hidden=true;
+    if(d.open)return true;last=document.activeElement;hash0=location.hash;window.nwTixOpen=true;
+    var m=$('#modal');if(m&&m.open&&m.close)m.close();var dr=$('#drawer');if(dr&&!dr.hidden)openDrawer(false);
+    if(d.showModal)d.showModal();else d.setAttribute('open','');document.body.classList.add('lock');mount();$('#tixX').focus();return true;}
+  function close(){if(d.close)d.close();else{d.removeAttribute('open');done();}}
+  function done(){window.nwTixOpen=false;document.body.classList.remove('lock');
+    if(location.hash!==hash0){try{history.replaceState(null,'',location.pathname+location.search+hash0);}catch(e){}}
+    if(last&&last.focus)last.focus();}
+  d.addEventListener('close',done);
+  d.addEventListener('click',function(e){if(e.target===d)close();});
+  $('#tixX').addEventListener('click',close);
+  /* Fourvenues pide desplazar la página: aquí lo que se desplaza es la ventana */
+  window.addEventListener('message',function(ev){var f=frame();if(!f||ev.source!==f.contentWindow)return;var k=ev.data;if(!k||typeof k!=='object')return;
+    if(k.key==='forwardScroll'&&+k.deltaY)body.scrollBy(0,+k.deltaY);else if(k.key==='toTop')body.scrollTo({top:0,behavior:'smooth'});});
+  /* Cualquier botón de Entradas abre la ventana cuando hay venta */
+  document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;
+    var a=e.target.closest('[data-tix],a[href="#entradas"]');if(!a||!tixOnSale())return;e.preventDefault();open();},true);
+  window.nwTix=open;
+  /* conexión preparada para que la ventana abra rápido */
+  function warm(){if(!tixOnSale()||warm.done)return;warm.done=true;var l=document.createElement('link');l.rel='preconnect';l.href='https://www.fourvenues.com';document.head.appendChild(l);}
+  window.addEventListener('load',function(){setTimeout(warm,2500);});
+})();
 
 /* ---------- newsletter ---------- */
 $('[data-newsletter]').innerHTML='<div><h2>Entérate antes que nadie</h2><p>Te avisamos cuando salgan las entradas o abra el concurso.</p></div>'+
@@ -2405,7 +2511,7 @@ function ivInit(el,o){o=o||{};var k=el.getAttribute('data-ivp'),V=$('video',el),
 /* ---------- v5: estado del concurso en portada ---------- */
 function applyState(){
   var open=!!CONFIG.contestOpen,N=CONFIG.next;
-  var onSale=!!(N.date&&(CONFIG.ticketsIframe||CONFIG.ticketsUrl)),ctx=$('#actCtx');
+  var onSale=!!(N.date&&(tixSrc()||CONFIG.ticketsUrl)),ctx=$('#actCtx');
   $('#actTixT').textContent=onSale?'Compra tu entrada':'Entradas';
   function lamp(el,on,txt){el.classList.toggle('on',on);el.querySelector('em').textContent=txt;el.closest('.act').classList.toggle('off',!on);syncDrLamp();}function syncDrLamp(){[['#actContest','#drLamp'],['#actTixL','#drLampT']].forEach(function(x){var a=$(x[0]),d=$(x[1]);if(a&&d){d.className=a.className;d.querySelector('em').textContent=a.querySelector('em').textContent;}});}
   lamp($('#actTixL'),onSale,onSale?'A la venta':'Aún no disponible');
@@ -2418,7 +2524,7 @@ function applyState(){
   $$('[data-next]').forEach(function(el){el.innerHTML=nextHtml();});
   var fs=$('#sFields');if(fs){fs.disabled=!open;$('#sClosed').hidden=open;}
   /* R19: barra fija en móvil. Entradas solo se puede pulsar si hay entradas a la venta */
-  var tixOn=!!(N.date&&(CONFIG.ticketsIframe||CONFIG.ticketsUrl)),mt=$('#mbTix');
+  var tixOn=!!(N.date&&(tixSrc()||CONFIG.ticketsUrl)),mt=$('#mbTix');
   var mp=$('#mbPart'),vo=CONFIG.vote&&CONFIG.vote.open;
   mp.querySelector('b').textContent=vo?'Vota':'Participa';mp.setAttribute('href',vo?'#live':'#participa');if(vo)mp.setAttribute('data-go','live');else mp.removeAttribute('data-go');
   $('#mbPartSub').textContent=vo?'Final en directo':open?'Concurso abierto':'Concurso cerrado';mp.classList.toggle('hot',open||!!vo);
