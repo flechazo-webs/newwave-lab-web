@@ -2688,6 +2688,8 @@ var I18N_RX=[
  [/^Convocatoria abierta: pincha en la edición (\d+)$/,function(m){return 'Call open: play at edition '+m[1];}],
  [/^Edición (\d+) · (.+?)( · entradas a la venta)?$/,function(m){return 'Edition '+m[1]+' · '+dateEN(m[2])+(m[3]?' · tickets on sale':'');}],
  [/^Edición (\d+)$/,function(m){return 'Edition '+m[1];}],
+ [/^Faltan (\d+) días$/,function(m){return m[1]+' days to go';}],
+ [/^Edición (\d+) · (.+)$/,function(m){return 'Edition '+m[1]+' · '+m[2];}],
  [/^Ediciones (\d+) y (\d+)$/,function(m){return 'Editions '+m[1]+' and '+m[2];}],
  [/^EDICIÓN (\d+)$/,function(m){return 'EDITION '+m[1];}],
  [/^([\d.]+) votos$/,function(m){return numEN(m[1])+' votes';}],
