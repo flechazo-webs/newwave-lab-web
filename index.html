@@ -2140,6 +2140,9 @@ function tixOnSale(){return !!(CONFIG.next.date&&tixSrc());}
   document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;
     var a=e.target.closest('[data-tix],a[href="#entradas"]');if(!a||!tixOnSale())return;e.preventDefault();open();},true);
   window.nwTix=open;
+  /* enlace directo desde correos y redes: newwavetenerife.com/#comprar abre la venta */
+  function deep(){if(location.hash!=='#comprar')return;try{history.replaceState(null,'',location.pathname+location.search+'#entradas');}catch(e){}route();setTimeout(open,350);}
+  window.addEventListener('hashchange',deep);setTimeout(deep,0);
   /* conexión preparada para que la ventana abra rápido */
   function warm(){if(!tixOnSale()||warm.done)return;warm.done=true;var l=document.createElement('link');l.rel='preconnect';l.href='https://www.fourvenues.com';document.head.appendChild(l);}
   window.addEventListener('load',function(){setTimeout(warm,2500);});
